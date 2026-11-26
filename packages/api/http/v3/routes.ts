@@ -7,6 +7,7 @@ import {
 } from 'effect/http';
 import { V3Writes } from '../../application/V3Writes';
 import { V3Reads } from '../../application/V3Reads';
+import { isRatingType } from '../../domain/RatingType';
 import { CORS_HEADERS, PREFLIGHT_HEADERS } from './cors';
 import { encodePhpJson } from './phpJson';
 import {
@@ -56,10 +57,13 @@ const requestOrigin = Effect.gen(function* () {
   return `${scheme}://${host}`;
 });
 
-// HttpExceptionListener only returns JSON when the request carries
-// Content-Type: application/json, which the extension does on its POSTs but
-// not on its GETs. The HTML error page of Symfony is not reproduced: call.ts
-// of the extension only looks at the status code.
+// The status code is the contract, not the body. HttpExceptionListener was
+// meant to turn these into JSON, but it is a plain class with neither the
+// `kernel.event_listener` tag nor EventSubscriberInterface, and
+// `autoconfigure` only wires subscribers: it has never been registered, so
+// production answers every V3 error with the HTML error page of Symfony.
+// That page is not reproduced — call.ts of the extension reads the status
+// and nothing else.
 const failure = (status: number, message: string) =>
   Effect.gen(function* () {
     const request = yield* HttpServerRequest.HttpServerRequest;
@@ -146,6 +150,55 @@ function record(value: unknown): Record<string, unknown> {
 
 const string = (value: unknown, fallback: string): string =>
   typeof value === 'string' ? value : fallback;
+
+// `$contributorRepository->find($id)`, which accepts a number as well as a
+// string naming one. Anything else found nobody, and the service threw.
+//
+// Safe rather than merely whole: a value beyond what a double holds exactly
+// would reach MySQL as something other than what was asked, and an
+// out-of-range identifier must come back refused, not as a failed query.
+const contributorIdentifier = (value: unknown): number | null => {
+  const asked =
+    typeof value === 'number'
+      ? value
+      : typeof value === 'string' && /^-?\d+$/.test(value.trim())
+        ? Number(value.trim())
+        : Number.NaN;
+
+  return Number.isSafeInteger(asked) ? asked : null;
+};
+
+type AskedSubscriptions =
+  | { readonly identifiers: ReadonlyArray<number> }
+  | { readonly refused: string };
+
+// `json_decode($request->getContent()) ?? []`: a body that decodes to
+// nothing is an empty list, hence a complete unsubscribe. A body that
+// decodes to something else is not — it broke the `array` parameter of the
+// service, and must not pass for an empty list.
+//
+// A piece naming no identifier is refused rather than dropped, for the
+// reason the read side has already taught us: dropping it turns a list the
+// PHP refused into an empty one, and an empty one unsubscribes from
+// everything.
+const askedSubscriptions = (body: unknown): AskedSubscriptions => {
+  if (body === null) return { identifiers: [] };
+  if (!Array.isArray(body)) {
+    return { refused: 'Expected a list of contributor identifiers.' };
+  }
+
+  const identifiers: number[] = [];
+
+  for (const value of body) {
+    const identifier = contributorIdentifier(value);
+    if (identifier === null) {
+      return { refused: `Contributor ${String(value)} does not exist` };
+    }
+    identifiers.push(identifier);
+  }
+
+  return { identifiers };
+};
 
 // These two answer under two spellings each, hyphenated and not: the PHP
 // actions carried two @Route annotations apiece, and clients exist for both.
@@ -275,11 +328,25 @@ export const RoutesV3 = Layer.mergeAll(
       const body = yield* jsonBody;
 
       const context = record(body['context']);
+      const ratingType = body['ratingType'];
+
+      // Rating::setType refused anything outside its whitelist, and the
+      // action turned that into a 422. A body carrying no type at all went
+      // further and broke the `string` parameter of the constructor, which
+      // a `catch (Exception)` does not see: a 500. Neither wrote a row, and
+      // that is what matters — the column is an unconstrained varchar, so
+      // without this check any string whatsoever becomes a rating.
+      if (!isRatingType(ratingType)) {
+        return yield* failure(
+          422,
+          `Invalid value given for feedback type : ${String(ratingType)}`,
+        );
+      }
 
       return yield* writes
         .rate({
           noticeId: integer(params['id'], 0),
-          ratingType: string(body['ratingType'], ''),
+          ratingType,
           url: string(context['url'], ''),
           // The PHP backend replaces absences with an empty string, and the
           // matching columns are not nullable in the database.
@@ -303,17 +370,11 @@ export const RoutesV3 = Layer.mergeAll(
       const params = yield* HttpRouter.params;
       const body = yield* rawJsonBody;
 
-      // The body is an array of identifiers. `json_decode(...) ?? []`
-      // accepts an empty body; a body of any other shape gives an empty
-      // list, hence a complete unsubscribe.
-      const identifiers = Array.isArray(body)
-        ? body
-            .map((value) => Number(value))
-            .filter((value) => Number.isInteger(value))
-        : [];
+      const asked = askedSubscriptions(body);
+      if ('refused' in asked) return yield* failure(422, asked.refused);
 
       return yield* writes
-        .refreshSubscriptions(params['extensionId'] ?? '', identifiers)
+        .refreshSubscriptions(params['extensionId'] ?? '', asked.identifiers)
         .pipe(
           Effect.as(noContent),
           Effect.catchTag('UnknownContributor', (unknown) =>
