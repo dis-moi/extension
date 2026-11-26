@@ -1,5 +1,10 @@
-import { type Effect, type Layer, ManagedRuntime } from 'effect';
+import { type Effect, Layer, ManagedRuntime } from 'effect';
 import { ApiLive } from '@dismoi/api/Live';
+import { reportDefect, SentryLogs } from './sentryEffect';
+
+// The domain reports what it cannot handle by logging, so the logger is part
+// of the runtime rather than of a call site.
+const Reporting = Layer.mergeAll(ApiLive, SentryLogs);
 
 // The instance is unique per process and parked on the global object:
 // without that, hot reloading would build one per change, each with its own
@@ -12,7 +17,7 @@ export type ApiServices = Layer.Success<typeof ApiLive>;
 
 type Execution = ManagedRuntime.ManagedRuntime<
   ApiServices,
-  Layer.Error<typeof ApiLive>
+  Layer.Error<typeof Reporting>
 >;
 
 const KEY = Symbol.for('dismoi/api/runtime');
@@ -40,10 +45,20 @@ if (previous !== undefined && inDevelopment) {
 export const runtime: Execution =
   previous !== undefined && !inDevelopment
     ? previous
-    : (holder[KEY] = ManagedRuntime.make(ApiLive));
+    : (holder[KEY] = ManagedRuntime.make(Reporting));
 
 // No declared error: a database failure is a defect, which Next turns into
 // an error page rather than a half-filled one.
+//
+// The defect is reported on its way out. The SDK instruments the components
+// of the `app` directory at build time, but not the server actions, and
+// every write of the administration is one: without this they would fail in
+// silence. Reporting twice is not a risk — Sentry groups by fingerprint, and
+// what reaches here has not been seen yet.
 export const run = <A>(
   operation: Effect.Effect<A, never, ApiServices>,
-): Promise<A> => runtime.runPromise(operation);
+): Promise<A> =>
+  runtime.runPromise(operation).catch((defect: unknown) => {
+    reportDefect(defect);
+    throw defect;
+  });

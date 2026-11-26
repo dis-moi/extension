@@ -1,6 +1,10 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
 const path = require('path');
 const { loadEnvConfig } = require('@next/env');
+// `@sentry/nextjs/config`, not `@sentry/nextjs`: from version 11 the build
+// wrapper has a subpath of its own, and neither server entry point of the
+// package re-exports it any more.
+const { withSentryConfig } = require('@sentry/nextjs/config');
 const injectedEnvVars = require('../../injected-env-vars.json');
 
 const packagesRoot = path.resolve(__dirname, '..');
@@ -108,6 +112,13 @@ const nextConfig = {
     serverActions: {
       bodySizeLimit: '6mb',
     },
+
+    // 14.2 only looks for `instrumentation.ts` when this is on
+    // (`instrumentationHookEnabled` in next/dist/build/index.js). Without
+    // it the hook is never registered, `Sentry.init` never runs on the
+    // server, and nothing says so. The flag is gone on 15, where the hook
+    // is stable.
+    instrumentationHook: true,
   },
 
   typescript: {
@@ -190,4 +201,31 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+/**
+ * `withSentryConfig` keeps the `webpack()` function above and adds its own
+ * work around it: the loaders that instrument the server functions, the
+ * middleware and the components of the `app` directory at build time, and
+ * the upload of the source maps.
+ *
+ * `org` and `project` are named here rather than left to the environment on
+ * purpose: SENTRY_ORG and SENTRY_PROJECT live in the `.env` files at the
+ * root of the repository and belong to the extension, so the default would
+ * push the source maps of the site into the `web-extension` project.
+ */
+module.exports = withSentryConfig(nextConfig, {
+  org: 'lmem',
+  project: 'dismoi-io',
+
+  // A build secret, unrelated to the DSN. Without it the build carries on
+  // and says it is not uploading: the stack traces then stay minified.
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+
+  // Covers the chunks Next loads outside the page bundles, which is where a
+  // stack trace otherwise stops being readable.
+  widenClientFileUpload: true,
+
+  // Nothing of this build is sent to Sentry's own organisation.
+  telemetry: false,
+
+  silent: !process.env.CI,
+});
