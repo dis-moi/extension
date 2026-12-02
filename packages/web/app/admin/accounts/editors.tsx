@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useFormState } from 'react-dom';
-import type { AccountRow } from '@dismoi/api/application/Administrators';
+import type { AccountRow } from '@dismoi/web/server/application/Administrators';
 import { ROLES } from '@dismoi/domain/AccountSubmission';
 import { Confirmation, Rejection, SubmitButton } from '../fields';
 import type { SaveResult } from '../form';

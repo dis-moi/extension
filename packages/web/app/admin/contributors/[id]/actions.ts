@@ -3,10 +3,10 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { Effect } from 'effect';
-import type { SubmittedContributor } from '@dismoi/api/application/Moderation';
-import { Moderation } from '@dismoi/api/application/Moderation';
-import { removeContributor } from '@dismoi/api/application/Removal';
-import { uploadContributorImage } from '@dismoi/api/application/UploadAnImage';
+import type { SubmittedContributor } from '@dismoi/web/server/application/Moderation';
+import { Moderation } from '@dismoi/web/server/application/Moderation';
+import { removeContributor } from '@dismoi/web/server/application/Removal';
+import { uploadContributorImage } from '@dismoi/web/server/application/UploadAnImage';
 import { run } from '../../../../lib/effect';
 import {
   checkbox,

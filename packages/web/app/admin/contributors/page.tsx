@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { unstable_cache } from 'next/cache';
 import { Effect } from 'effect';
-import { Supervision } from '@dismoi/api/application/Supervision';
+import { Supervision } from '@dismoi/web/server/application/Supervision';
 import { run } from '../../../lib/effect';
 import '../admin.css';
 import { LanguageOptions } from '../fields';

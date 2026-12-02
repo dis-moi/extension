@@ -9,7 +9,7 @@ import type {
   Contributor,
   Notice,
   PinnedNotice,
-} from '../../application/ReadModels';
+} from '@dismoi/web/server/application/ReadModels';
 import { formatDateTime } from './dateTime';
 import { avatar, uploadUrl } from './media';
 

@@ -26,10 +26,8 @@ Sentry.init({
   // raises is known to be worth dropping yet; the first candidate will come
   // from reading Sentry, not from guessing.
 
-  // The whole of V3 is served by one catch-all route, so the span is named
-  // `GET /api/v3/[[...path]]` whatever was called. The real path reaches the
-  // sampler only through `normalizedRequest`, which carries the incoming
-  // request.
+  // The rates are keyed by the path that was called, which reaches the
+  // sampler through `normalizedRequest`.
   tracesSampler: ({ inheritOrSampleWith, normalizedRequest }) => {
     const path = requestPath(normalizedRequest?.url);
 

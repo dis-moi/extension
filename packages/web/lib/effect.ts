@@ -1,5 +1,5 @@
 import { type Effect, Layer, ManagedRuntime } from 'effect';
-import { ApiLive } from '@dismoi/api/Live';
+import { ApiLive } from '@dismoi/web/server/Live';
 import { reportDefect, SentryLogs } from './sentryEffect';
 
 // The domain reports what it cannot handle by logging, so the logger is part

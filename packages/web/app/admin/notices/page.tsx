@@ -1,12 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
 import { Effect } from 'effect';
-import type { SortKey, Tab } from '@dismoi/api/application/Supervision';
+import type { SortKey, Tab } from '@dismoi/web/server/application/Supervision';
 import {
   isSortKey,
   isTab,
   Supervision,
-} from '@dismoi/api/application/Supervision';
+} from '@dismoi/web/server/application/Supervision';
 import { run } from '../../../lib/effect';
 import '../admin.css';
 import { setVisibility } from '../actions';

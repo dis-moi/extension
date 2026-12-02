@@ -18,11 +18,11 @@ const thrownIn = (
 /**
  * Forwards to Sentry what the domain logs as an error.
  *
- * `packages/api` depends on nothing, so what it cannot handle it reports by
- * logging. SmtpMailer is the case that matters: it logs the message it could
- * not hand to the relay and then swallows the failure, because a
- * contribution already written must not be refused over a mail server. On a
- * hosting platform that line scrolls past and nobody reads it.
+ * What lives under `server/` knows nothing of Sentry, so what it cannot
+ * handle it reports by logging. SmtpMailer is the case that matters: it logs
+ * the message it could not hand to the relay and then swallows the failure,
+ * because a contribution already written must not be refused over a mail
+ * server. On a hosting platform that line scrolls past and nobody reads it.
  *
  * Bridging the logger leaves the domain free of any Sentry import and still
  * makes those failures arrive somewhere. `mergeWithExisting` keeps the

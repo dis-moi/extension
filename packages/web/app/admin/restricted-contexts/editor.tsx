@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useFormState } from 'react-dom';
-import type { RestrictedContextEntry } from '@dismoi/api/application/Catalogue';
+import type { RestrictedContextEntry } from '@dismoi/web/server/application/Catalogue';
 import { Confirmation, Rejection, RemoveButton, SubmitButton } from '../fields';
 import { deleteRestrictedContext, saveRestrictedContext } from './actions';
 

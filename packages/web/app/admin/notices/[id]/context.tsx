@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import type { EditableContext } from '@dismoi/api/application/Supervision';
+import type { EditableContext } from '@dismoi/web/server/application/Supervision';
 import {
   tryTargeting,
   type TargetingVerdict,

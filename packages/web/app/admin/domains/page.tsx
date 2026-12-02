@@ -1,6 +1,6 @@
 import React from 'react';
 import { Effect } from 'effect';
-import { Catalogue } from '@dismoi/api/application/Catalogue';
+import { Catalogue } from '@dismoi/web/server/application/Catalogue';
 import { run } from '../../../lib/effect';
 import '../admin.css';
 import { Chrome } from '../chrome';

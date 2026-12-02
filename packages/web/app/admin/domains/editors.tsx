@@ -5,7 +5,7 @@ import { useFormState } from 'react-dom';
 import type {
   DomainEntry,
   DomainsSetEntry,
-} from '@dismoi/api/application/Catalogue';
+} from '@dismoi/web/server/application/Catalogue';
 import { prettyName } from '@dismoi/domain/CatalogueSubmission';
 import { Confirmation, Rejection, RemoveButton, SubmitButton } from '../fields';
 import { number } from '../format';

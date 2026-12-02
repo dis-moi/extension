@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import type { Administrator } from '@dismoi/api/application/Administrators';
-import { hasRole } from '@dismoi/api/application/Administrators';
+import type { Administrator } from '@dismoi/web/server/application/Administrators';
+import { hasRole } from '@dismoi/web/server/application/Administrators';
 import { signOut } from './actions';
 
 // Entries marked `reserved` mirror the ROLE_ADMIN permissions of

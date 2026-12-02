@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Captures the answers of the production V3 API, which serve as the
- * reference of the differential tests of `packages/api`.
+ * reference of the differential tests of `packages/web/server`.
  *
  * Those tests compare the rendering of the new API, byte for byte, with what
  * the PHP backend answers. The reference therefore has to be taken **while
@@ -20,7 +20,7 @@ import { join } from 'node:path';
 
 const ORIGIN = process.env.DISMOI_V3_ORIGIN ?? 'https://api.dismoi.io';
 const DESTINATION =
-  process.env.DISMOI_V3_FIXTURES ?? 'packages/api/test/fixtures/v3';
+  process.env.DISMOI_V3_FIXTURES ?? 'packages/web/server/test/fixtures/v3';
 
 /** The number of notices asked per page, as the extension does. */
 const PER_PAGE = 1000;

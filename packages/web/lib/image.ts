@@ -1,4 +1,4 @@
-import type { ServedImage } from '@dismoi/api/application/Images';
+import type { ServedImage } from '@dismoi/web/server/application/Images';
 
 // No immutable cache: notice screenshots are named after the notice
 // identifier, so they are replaced in place.

@@ -8,7 +8,7 @@ import { Config, Layer, Redacted } from 'effect';
 // Without dateStrings, mysql2 builds a Date by reading the wall-clock time
 // in the timezone of the process: on a server in UTC, a notice created at
 // 23:13:17 would come back as 21:13:17+02:00. The raw string is kept and the
-// presentation decides, cf. http/v3/dateTime.ts.
+// presentation decides, cf. app/api/v3/_http/dateTime.ts.
 const DRIVER_OPTIONS = { dateStrings: true } as const;
 
 // Three sources, in this order.

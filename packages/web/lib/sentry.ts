@@ -16,36 +16,6 @@
 // `web-extension`, so the site carries a name of its own.
 export const DSN = process.env.WEB_SENTRY_DSN;
 
-const SUBSCRIPTIONS = '/api/v3/subscriptions/';
-
-/**
- * The endpoint a V3 path names, with its identifiers replaced.
- *
- * The whole of V3 is served by a single catch-all route, so Next names
- * every one of its transactions `GET /api/v3/[[...path]]`: twelve thousand
- * daily requests over nine endpoints, collapsed into one line. The span is
- * renamed with this, which is also the key the sampling rates are read
- * with.
- */
-export const v3Endpoint = (path: string): string => {
-  const withoutQuery = path.split('?')[0] ?? '';
-  const trimmed =
-    withoutQuery.length > 1 && withoutQuery.endsWith('/')
-      ? withoutQuery.slice(0, -1)
-      : withoutQuery;
-
-  // The identifier of an extension is not a number but a hexadecimal
-  // string, which no pattern tells apart from a path segment.
-  if (trimmed.startsWith(SUBSCRIPTIONS)) {
-    return `${SUBSCRIPTIONS}{extensionId}`;
-  }
-
-  return trimmed
-    .split('/')
-    .map((segment) => (/^\d+$/.test(segment) ? '{id}' : segment))
-    .join('/');
-};
-
 /**
  * The path of an incoming request.
  *

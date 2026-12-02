@@ -1,7 +1,0 @@
-{
-  "//": "This manifest exists only for `nx release`, which reads the package.json of every dependency in the graph. Yarn ignores it: the root declares no workspaces. See README, section on publishing the extension.",
-  "name": "@dismoi/api",
-  "version": "4.0.0",
-  "private": true,
-  "type": "module"
-}

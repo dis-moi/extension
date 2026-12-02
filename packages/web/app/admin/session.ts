@@ -1,9 +1,9 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { Effect } from 'effect';
-import type { Administrator } from '@dismoi/api/application/Administrators';
-import { hasRole } from '@dismoi/api/application/Administrators';
-import { AdminSession } from '@dismoi/api/application/AdminSession';
+import type { Administrator } from '@dismoi/web/server/application/Administrators';
+import { hasRole } from '@dismoi/web/server/application/Administrators';
+import { AdminSession } from '@dismoi/web/server/application/AdminSession';
 import { run } from '../../lib/effect';
 
 // The token is minted and read by AdminSession, which knows nothing of cookies

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Effect } from 'effect';
-import { Administrators } from '@dismoi/api/application/Administrators';
+import { Administrators } from '@dismoi/web/server/application/Administrators';
 import { run } from '../../../lib/effect';
 import '../admin.css';
 import { Chrome } from '../chrome';

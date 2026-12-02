@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "verbatimModuleSyntax": true,
+    "types": ["node"]
+  },
+  "include": [
+    "server/**/*.ts",
+    "app/api/**/*.ts",
+    "lib/effect.ts",
+    "middleware.ts"
+  ],
+  "exclude": ["node_modules", ".next", "server/test/fixtures/**"]
+}

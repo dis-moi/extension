@@ -5,7 +5,7 @@ import { Effect } from 'effect';
 import {
   Administrators,
   type SubmittedAccount,
-} from '@dismoi/api/application/Administrators';
+} from '@dismoi/web/server/application/Administrators';
 import { run } from '../../../lib/effect';
 import { checkbox, field, integerOrNull, type SaveResult } from '../form';
 import { requireRole } from '../session';

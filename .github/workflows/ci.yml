@@ -52,12 +52,15 @@ jobs:
       - name: Build the site
         run: yarn build:web
 
-      # This one blocks: `packages/api` is at zero errors under `strict`,
-      # `exactOptionalPropertyTypes` and `noUncheckedIndexedAccess`. It is the
-      # code written to replace the PHP backend, and nothing justifies letting
-      # it drift while the legacy is being cleaned up.
-      - name: Typecheck the API
-        run: yarn nx typecheck api
+      # This one blocks: the server side of `packages/web` — the API, its
+      # ports and its adapters — is at zero errors under `strict`,
+      # `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess` and
+      # `verbatimModuleSyntax`. It is the code written to replace the PHP
+      # backend, and nothing justifies letting it drift while the legacy is
+      # being cleaned up. The whole of `web` joins it the day the `types` job
+      # below reaches zero.
+      - name: Typecheck the server side
+        run: yarn nx typecheck:server web
 
   types:
     name: Types
@@ -67,9 +70,8 @@ jobs:
     # as `unknown`, in packages/extension (135), packages/ui (37) and
     # packages/domain (2). Making them blocking today would paint the pipeline
     # red permanently, which amounts to not having one. None comes from
-    # packages/api or packages/web: `web` only reports them because it
-    # compiles the legacy sources it imports. To be removed as soon as the
-    # count reaches zero.
+    # packages/web: `web` only reports them because it compiles the legacy
+    # sources it imports. To be removed as soon as the count reaches zero.
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4

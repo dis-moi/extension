@@ -61,7 +61,7 @@ yarn-error.log
 # parce qu'il porte le texte de 2 000 notices publiques, dont une dizaine
 # d'adresses de courriel. À versionner sciemment, ou à sauvegarder hors dépôt,
 # AVANT l'arrêt du backend PHP : après, il n'est plus reproductible.
-/packages/api/test/fixtures/v3/
+/packages/web/server/test/fixtures/v3/
 
 # Les images téléversées, servies à la place du backend PHP
 packages/web/storage/

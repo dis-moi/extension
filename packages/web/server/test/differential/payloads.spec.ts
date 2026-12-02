@@ -4,14 +4,14 @@ import { assert, layer } from '@effect/vitest';
 import { Effect } from 'effect';
 import { SqlClient } from 'effect/sql';
 import { V3Reads } from '../../application/V3Reads';
-import { encodePhpJson } from '../../http/v3/phpJson';
+import { encodePhpJson } from '../../../app/api/v3/_http/phpJson';
 import {
   CATEGORIES,
   serialiseTargetingContext,
   serialiseRestrictedContext,
   serialiseContributor,
   serialiseNotice,
-} from '../../http/v3/serialize';
+} from '../../../app/api/v3/_http/serialize';
 import { V3Live } from '../../infrastructure/sql/V3ReadsSql';
 
 // Each endpoint is rebuilt from the local database, encoded as PHP encodes

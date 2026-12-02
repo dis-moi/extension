@@ -1,50 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { requestPath, traceSampleRate, v3Endpoint } from './sentry';
+import { requestPath, traceSampleRate } from './sentry';
 
 describe('web > lib > sentry', function () {
-  describe('the endpoint a V3 path names', function () {
-    it('replaces a numeric identifier', function () {
-      expect(v3Endpoint('/api/v3/notices/2551')).to.equal(
-        '/api/v3/notices/{id}',
-      );
-      expect(v3Endpoint('/api/v3/notices/2551/ratings')).to.equal(
-        '/api/v3/notices/{id}/ratings',
-      );
-      expect(v3Endpoint('/api/v3/contributors/55')).to.equal(
-        '/api/v3/contributors/{id}',
-      );
-    });
-
-    it('replaces an extension identifier, which is not a number', function () {
-      expect(v3Endpoint('/api/v3/subscriptions/a21216c1c20')).to.equal(
-        '/api/v3/subscriptions/{extensionId}',
-      );
-    });
-
-    it('keeps a collection apart from one of its members', function () {
-      expect(v3Endpoint('/api/v3/notices')).to.equal('/api/v3/notices');
-      expect(v3Endpoint('/api/v3/contributors')).to.equal(
-        '/api/v3/contributors',
-      );
-    });
-
-    it('keeps both spellings of the two endpoints that answer under two', function () {
-      expect(v3Endpoint('/api/v3/matchingcontexts')).to.equal(
-        '/api/v3/matchingcontexts',
-      );
-      expect(v3Endpoint('/api/v3/matching-contexts')).to.equal(
-        '/api/v3/matching-contexts',
-      );
-    });
-
-    it('drops the query string and the trailing slash', function () {
-      expect(v3Endpoint('/api/v3/notices?limit=10&offset=0')).to.equal(
-        '/api/v3/notices',
-      );
-      expect(v3Endpoint('/api/v3/categories/')).to.equal('/api/v3/categories');
-    });
-  });
-
   describe('the path of an incoming request', function () {
     it('reads an absolute address', function () {
       expect(

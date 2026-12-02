@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { Effect } from 'effect';
-import { Catalogue } from '@dismoi/api/application/Catalogue';
+import { Catalogue } from '@dismoi/web/server/application/Catalogue';
 import { run } from '../../../lib/effect';
 import { field, integerOrNull, type SaveResult } from '../form';
 import { requireRole } from '../session';

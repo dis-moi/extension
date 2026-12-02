@@ -1,5 +1,5 @@
 import { Effect } from 'effect';
-import { Images } from '@dismoi/api/application/Images';
+import { Images } from '@dismoi/web/server/application/Images';
 import { parseUploadPath } from '@dismoi/domain/UploadedImage';
 import { run } from '@dismoi/web/lib/effect';
 import { imageResponse } from '@dismoi/web/lib/image';

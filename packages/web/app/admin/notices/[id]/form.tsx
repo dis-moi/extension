@@ -5,7 +5,7 @@ import { useFormState } from 'react-dom';
 import type {
   EditableContext,
   EditableNotice,
-} from '@dismoi/api/application/Supervision';
+} from '@dismoi/web/server/application/Supervision';
 import { VISIBILITIES } from '@dismoi/domain/NoticeVisibility';
 import { storagePath } from '@dismoi/domain/UploadedImage';
 import {

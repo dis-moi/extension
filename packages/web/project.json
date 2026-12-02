@@ -2,9 +2,7 @@
   "name": "web",
   "sourceRoot": "packages/web",
   "projectType": "application",
-  "tags": [
-    "scope:web"
-  ],
+  "tags": ["scope:web"],
   "targets": {
     "dev": {
       "command": "next dev -p 3105",
@@ -32,6 +30,9 @@
     },
     "typecheck": {
       "command": "tsc -p packages/web/tsconfig.json --noEmit"
+    },
+    "typecheck:server": {
+      "command": "tsc -p packages/web/tsconfig.server.json --noEmit"
     }
   }
 }

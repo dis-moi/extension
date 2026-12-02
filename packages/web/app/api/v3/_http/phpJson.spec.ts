@@ -4,7 +4,10 @@ import { describe, expect, it } from 'vitest';
 import { encodePhpJson } from './phpJson';
 
 const fixture = (name: string): string =>
-  readFileSync(join(__dirname, '../../test/fixtures/v3', name), 'utf8');
+  readFileSync(
+    join(__dirname, '../../../../server/test/fixtures/v3', name),
+    'utf8',
+  );
 
 describe('http v3 > JSON encoding the way PHP does it', () => {
   describe('escapes', () => {

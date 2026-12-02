@@ -1,8 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { Effect } from 'effect';
-import { Catalogue } from '@dismoi/api/application/Catalogue';
-import { Supervision } from '@dismoi/api/application/Supervision';
+import { Catalogue } from '@dismoi/web/server/application/Catalogue';
+import { Supervision } from '@dismoi/web/server/application/Supervision';
 import { run } from '../../../../lib/effect';
 import '../../admin.css';
 import { Chrome } from '../../chrome';
