@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { clearServiceMessage, showServiceMessage } from 'libs/store/actions';
 import serviceMessage, { ServiceMessageState } from './serviceMessage.reducer';
 

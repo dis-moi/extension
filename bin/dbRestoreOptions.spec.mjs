@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { readOptions } from './dbRestoreOptions.mjs';
 
 describe('bin > database restore options', () => {

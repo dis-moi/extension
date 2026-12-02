@@ -1,8 +1,6 @@
-import chai from 'chai';
+import { describe, expect, it } from 'vitest';
 import * as R from 'ramda';
 import { truncateWords } from 'libs/utils/truncate';
-
-const expect = chai.expect;
 
 describe('truncateWords', function () {
   it('does nothing on empty string', () => {

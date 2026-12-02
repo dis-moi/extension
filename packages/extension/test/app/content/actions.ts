@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, expect, it } from 'vitest';
 import {
   noticesFound,
   dismissNotice,
@@ -8,8 +8,6 @@ import { init } from 'libs/store/actions/tabs';
 import { StatefulNotice } from '@dismoi/domain/notice';
 import Tab from '@dismoi/domain/tab';
 import { generateStatefulNotice } from 'test/fakers/generateNotice';
-
-const expect = chai.expect;
 
 const notice1: StatefulNotice = generateStatefulNotice();
 

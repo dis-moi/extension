@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { StateV3 } from './StateV3';
 import { migration4 } from './4.2019-08-28';
 

@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { address, integerParameter, parameter, textParameter } from './query';
 
 describe('admin > query', function () {

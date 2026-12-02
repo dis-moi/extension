@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { createProfilesStore } from './index';
 import { ProfilesState } from './reducers';
 

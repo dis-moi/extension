@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { useFakeTimers } from 'sinon';
 import { opened, OpenFrom } from 'libs/store/actions';
 import serviceMessage from './serviceMessage.reducer';

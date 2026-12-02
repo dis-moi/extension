@@ -1,8 +1,6 @@
-import chai from 'chai';
+import { describe, expect, it } from 'vitest';
 import { JSDOM } from 'jsdom';
 import { isHtmlElementInteractive } from 'app/content/externalClickHandler';
-
-const expect = chai.expect;
 
 const dom = new JSDOM();
 const document = dom.window.document;

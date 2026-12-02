@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-expressions, @typescript-eslint/ban-ts-comment */
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { subscribe, SubscribeAction } from 'libs/store/actions';
 import { ContributorId } from '@dismoi/domain/contributor';
 import subscriptionsReducer, {

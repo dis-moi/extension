@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { StatefulContributor } from '@dismoi/domain/contributor';
 import getSearchResults from './getSearchResults';
 

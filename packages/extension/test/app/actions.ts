@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { chai, describe, expect, it } from 'vitest';
 import sinonChai from 'sinon-chai';
 import { receivedMatchingContexts } from 'libs/store/actions/refreshMatchingContexts';
 import { contextTriggered } from 'libs/store/actions/tabs';
@@ -9,7 +9,6 @@ import { StatefulNotice } from '@dismoi/domain/notice';
 import { MatchingContext } from '@dismoi/domain/matchingContext';
 import { ContributorId } from '@dismoi/domain/contributor';
 
-const expect = chai.expect;
 chai.use(sinonChai);
 
 const tab: Tab = { id: 1, url: 'https://tests.menant-benjamin.fr/' };

@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import legacyWebStorage from './legacyWebStorage';
 
 /** Un localStorage minimal : celui de jsdom refuse d'écrire sur `about:blank`. */

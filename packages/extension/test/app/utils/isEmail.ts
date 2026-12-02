@@ -1,7 +1,5 @@
-import chai from 'chai';
+import { describe, expect, it } from 'vitest';
 import isEmail from 'libs/utils/isEmail';
-
-const expect = chai.expect;
 
 describe('isEmail', function () {
   it('returns false if falsy', () => {

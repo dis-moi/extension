@@ -1,7 +1,5 @@
-import chai from 'chai';
+import { describe, expect, it } from 'vitest';
 import { isNoticeValid } from '@dismoi/domain/notice';
-
-const expect = chai.expect;
 
 describe('isNoticeValid', function () {
   it('Object with missing contributor is not valid', () => {

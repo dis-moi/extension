@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { filterDump } from './dumpFilter.mjs';
 
 const collect = async (lines, options) => {

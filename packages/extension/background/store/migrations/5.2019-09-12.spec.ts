@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { migration5 } from './5.2019-09-12';
 import { StateV4 } from './StateV4';
 

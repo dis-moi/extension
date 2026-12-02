@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { navigatedToUrl } from 'libs/store/actions';
 import tabsReducer from './tabs.reducer';
 

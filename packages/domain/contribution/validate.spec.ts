@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-expressions, @typescript-eslint/ban-ts-comment */
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import validateContribution from './validate';
 
 describe('domain/contribution/validate', () => {

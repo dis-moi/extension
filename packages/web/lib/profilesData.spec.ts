@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { afterEach, describe, expect, it } from 'vitest';
 import { fetchProfilesData, findContributorInPath } from './profilesData';
 
 describe('web > lib > profilesData', function () {

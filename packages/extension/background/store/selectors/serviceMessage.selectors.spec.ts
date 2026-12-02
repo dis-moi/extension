@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { ServiceMessageStateSlice } from 'app/background/store/reducers/serviceMessage.reducer';
 import { getServiceMessageLastShowDate } from './serviceMessage.selectors';
 

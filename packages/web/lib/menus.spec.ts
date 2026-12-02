@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { getMenus, APP_ROUTES } from './menus';
 import { listContentSlugs, ContentLocale } from './content';
 

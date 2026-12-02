@@ -7,7 +7,7 @@
   ],
   "targets": {
     "test": {
-      "command": "TS_NODE_PROJECT=../../tsconfig.test.json mocha -r ts-node/register -r tsconfig-paths/register -r jsdom-global/register './**/*.spec.ts'",
+      "command": "vitest run",
       "options": {
         "cwd": "packages/ui"
       }

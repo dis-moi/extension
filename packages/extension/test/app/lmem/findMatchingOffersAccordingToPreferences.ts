@@ -1,11 +1,9 @@
-import chai from 'chai';
+import { describe, expect, it } from 'vitest';
 import {
   MatchingContext,
   urlMatchesContext,
 } from '@dismoi/domain/matchingContext';
 import generateMatchingContext from 'test/fakers/generateMatchingContext';
-
-const expect = chai.expect;
 
 const offers: MatchingContext[] = [
   generateMatchingContext({ urlRegex: 'www.samsung.com' }),

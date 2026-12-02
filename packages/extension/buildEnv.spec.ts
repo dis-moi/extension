@@ -1,5 +1,5 @@
 import path from 'path';
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { assertRequiredEnv, resolveInjectedEnv } from './buildEnv';
 
 const repoRoot = path.resolve(__dirname, '../..');

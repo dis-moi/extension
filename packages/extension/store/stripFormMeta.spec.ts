@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import generateContribution from 'test/fakers/generateContribution';
 import { submitContribution } from 'libs/store/actions/contribution';
 import stripFormMeta from './stripFormMeta';

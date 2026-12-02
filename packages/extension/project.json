@@ -43,7 +43,7 @@
       }
     },
     "test": {
-      "command": "TS_NODE_PROJECT=../../tsconfig.test.json BACKEND_ORIGIN='' mocha -r ts-node/register -r tsconfig-paths/register -r jsdom-global/register './**/*.spec.ts' './test/**/*.ts'",
+      "command": "vitest run",
       "options": {
         "cwd": "packages/extension"
       }

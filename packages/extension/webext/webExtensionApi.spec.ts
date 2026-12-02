@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { canConnectToExtension, webExtensionApi } from './webExtensionApi';
 
 describe('webext > webExtensionApi', function () {

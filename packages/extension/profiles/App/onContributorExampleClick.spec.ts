@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { TFunction } from 'i18next';
 import { ContextPopinState } from '../store/reducers/contextPopin.reducer';
 import onContributorExampleClick from './onContributorExampleClick';

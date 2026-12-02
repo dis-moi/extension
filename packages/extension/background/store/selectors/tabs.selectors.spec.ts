@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { TabsState } from 'app/background/store/reducers/tabs.reducer';
 import { getOptionsTabs, getReadyTabs, getTabsList } from './tabs';
 

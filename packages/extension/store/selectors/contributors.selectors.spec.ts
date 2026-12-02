@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-expressions */
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { generateContributor } from 'test/fakers/generateContributor';
 import { ContributorsState } from '../reducers/contributors.reducer';
 import {

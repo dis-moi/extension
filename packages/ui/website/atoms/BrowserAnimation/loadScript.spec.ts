@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { afterEach, describe, expect, it } from 'vitest';
 import loadScript from './loadScript';
 
 describe('ui > website > loadScript', function () {

@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment, no-unused-expressions */
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import {
   getTitle,
   isLoaded,

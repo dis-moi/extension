@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import * as R from 'ramda';
 import { generateContributor } from 'test/fakers/generateContributor';
 import { Contributor, ContributorId } from '@dismoi/domain/contributor';

@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, expect, it } from 'vitest';
 import { Action } from 'redux';
 import reducer, { BackgroundState } from 'app/background/store/reducers';
 import prefsReducer from 'app/background/store/reducers/prefs.reducer';
@@ -9,8 +9,6 @@ import {
 import { tosAccepted } from 'libs/store/actions';
 
 import { ContributorId } from '@dismoi/domain/contributor';
-
-const expect = chai.expect;
 
 describe('background selectors', function () {
   describe('onboarding selectors', function () {

@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { MatchingContext } from '@dismoi/domain/matchingContext';
 import { receivedMatchingContexts, unsubscribe } from 'libs/store/actions';
 import { ContributorId } from '@dismoi/domain/contributor';

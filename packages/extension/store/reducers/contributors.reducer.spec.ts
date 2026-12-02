@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-expressions */
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { CloseCause } from '@dismoi/domain/ui';
 import {
   closed,

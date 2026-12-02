@@ -1,11 +1,8 @@
-import { defineConfig } from 'vitest/config';
+import { mergeConfig } from 'vitest/config';
+import shared from '../../vitest.shared';
 
-// The rest of the repository runs under Mocha and ts-node in CommonJS,
-// which this package cannot: Effect 4 only publishes ESM, which ts-node in
-// module: commonjs cannot load.
-export default defineConfig({
+export default mergeConfig(shared, {
   test: {
-    include: ['**/*.spec.ts'],
     // The differential tests query MySQL: the one-second default would fail
     // them on the latency of the first call alone.
     testTimeout: 30_000,

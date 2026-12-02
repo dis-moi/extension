@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { listContentSlugs, readContentPage } from './content';
 
 describe('web > lib > content', function () {

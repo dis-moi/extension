@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import cssUrl from './cssUrl';
 
 describe('ui > utils > cssUrl', function () {

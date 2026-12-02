@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import * as R from 'ramda';
 import { closed, opened } from 'libs/store/actions';
 import { CloseCause } from '@dismoi/domain/ui';

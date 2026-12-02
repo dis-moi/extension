@@ -1,4 +1,4 @@
-import chai, { expect } from 'chai';
+import { beforeEach, chai, describe, expect, it } from 'vitest';
 import { runSaga, stdChannel } from 'redux-saga';
 import sinon from 'sinon';
 import sinonChai from 'sinon-chai';

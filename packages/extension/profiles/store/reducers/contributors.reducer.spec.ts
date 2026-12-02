@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'vitest';
 import { subscribe, subscribed, unsubscribe } from 'libs/store/actions';
 import { ContributorId, StatefulContributor } from '@dismoi/domain/contributor';
 import { generateStatefulContributor } from 'test/fakers/generateContributor';

@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { chai, describe, expect, it } from 'vitest';
 import sinon from 'sinon';
 import sinonChai from 'sinon-chai';
 import { noticesFound } from 'libs/store/actions/notices';
@@ -8,7 +8,6 @@ import { getOptionsUrl } from 'libs/webext/openOptionsTab';
 // @ts-ignore
 global.browser = { extension: { getURL: () => 'options.html' } };
 
-const expect = chai.expect;
 chai.use(sinonChai);
 
 describe('createMessageHandler', () => {

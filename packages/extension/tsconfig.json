@@ -5,8 +5,7 @@
     "outDir": "../../dist/packages/extension",
     "types": [
       "chrome",
-      "firefox-webext-browser",
-      "mocha"
+      "firefox-webext-browser"
     ]
   },
   "include": [
