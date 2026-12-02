@@ -99,7 +99,7 @@ const Search = ({
             placeholder={'Filtrez la recherche'}
             id="categories"
           >
-            <option value={ALL}>{t('profiles:common.all')}</option>
+            <option value={ALL}>{t<string>('profiles:common.all')}</option>
             {Object.keys(categories).map((catId) => (
               <option key={catId} value={catId}>
                 {categories[catId]}

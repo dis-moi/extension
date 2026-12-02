@@ -38,7 +38,6 @@ export function init() {
   // @ts-expect-error i18nReady action type
   i18n.init(options).then(() => store.dispatch(i18nReady()));
 
-  // @ts-expect-error connect action type
   const handleConnect = (port: Port) => {
     Logger.info('onConnect received, dispatching connect(port)');
     return (store as Store).dispatch(connect(port));

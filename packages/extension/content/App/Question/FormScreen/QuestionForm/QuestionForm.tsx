@@ -57,7 +57,9 @@ const QuestionForm = ({
       <Field name="question" type="hidden" component={InputField} />
       <Field name="url" type="hidden" component={InputField} />
       <Field name="toContributorId" type="select" component={SelectField}>
-        <option value={''}>{t('form.field_contributor_source.label')}</option>
+        <option value={''}>
+          {t<string>('form.field_contributor_source.label')}
+        </option>
         {contributors.map((contributor) => (
           <option key={contributor.id} value={contributor.id}>
             {contributor.name}

@@ -17,7 +17,7 @@ export const Menu = ({ match }: MenuProps) => {
         <OpenButton />
       </ExternalLink>
       <Link to={`${match.url}/about`}>
-        {t('menu.about')}
+        {t<string>('menu.about')}
         <OpenButton />
       </Link>
     </Account>

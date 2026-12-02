@@ -22,7 +22,7 @@ export const getTabById = (tabId: number) =>
   createSelector([getTabs], (tabs) => tabs[tabId]);
 
 export const getNoticesIdsOnTab = (tabId: number) =>
-  createSelector(getTabById(tabId), (tab) => tab.notices);
+  createSelector(getTabById(tabId), (tab) => tab?.notices);
 
 export const getNumberOfNoticesOnTab = (tabId: number) =>
   createSelector(getNoticesIdsOnTab(tabId), (noticesIds) =>

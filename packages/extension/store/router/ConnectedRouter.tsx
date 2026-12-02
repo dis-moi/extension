@@ -28,7 +28,6 @@ const ConnectedRouter = ({ history, children }: ConnectedRouterProps) => {
     return unlisten;
   }, [history, store]);
 
-  // @ts-expect-error react-router v5 types don't include children with @types/react@18
   return <Router history={history}>{children}</Router>;
 };
 

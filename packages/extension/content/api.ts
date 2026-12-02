@@ -9,8 +9,9 @@ export const handleRequest = ({
   method,
   parameters,
 }: ContentScriptRequest): Promise<unknown> => {
-  if (method in availableMethods) {
-    return Promise.resolve(availableMethods[method](...parameters));
+  const available = availableMethods[method];
+  if (available !== undefined) {
+    return Promise.resolve(available(...parameters));
   }
 
   throw new Error(`Method \`${method}\` is not available.

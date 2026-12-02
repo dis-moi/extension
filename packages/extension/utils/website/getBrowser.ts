@@ -17,10 +17,10 @@ export const browserList: Browser[] = [
 export const getBrowser = (navigator: Navigator): Browser => {
   const ua = navigator.userAgent;
   let tem;
-  let M =
+  let M: Array<string | undefined> =
     ua.match(/(opera|chrome|safari|firefox|msie|trident(?=\/))\/?\s*(\d+)/i) ||
     [];
-  if (/trident/i.test(M[1])) {
+  if (/trident/i.test(M[1] ?? '')) {
     tem = /\brv[ :]+(\d+)/g.exec(ua) || [];
     return 'IE ' + (tem[1] || '');
   }
@@ -31,5 +31,5 @@ export const getBrowser = (navigator: Navigator): Browser => {
   M = M[2] ? [M[1], M[2]] : [navigator.appName, navigator.appVersion, '-?'];
   if ((tem = ua.match(/version\/(\d+)/i)) != null) M.splice(1, 1, tem[1]);
   // return M.join(' ');
-  return M[0].toLowerCase() || ''; // without version
+  return (M[0] ?? '').toLowerCase(); // without version
 };

@@ -33,7 +33,7 @@ export const ProfileNoticeListContent = ({
         </LoadingRotator>
       )}
       {((notices.length === 0 && !loading) || fetchedAll) && (
-        <div> {t('profiles:common.no_more_contribution')}</div>
+        <div> {t<string>('profiles:common.no_more_contribution')}</div>
       )}
       {notices.map((notice) => (
         <ProfileNoticeListItem

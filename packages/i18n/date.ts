@@ -9,14 +9,9 @@ const availableLocales: Record<string, Locale> = {
 };
 
 export const getLocale = (locale?: string): Locale => {
-  if (locale) {
-    const localeKey = Object.keys(availableLocales).find(
-      (key) => key === locale.substring(0, 2),
-    );
-    if (localeKey) {
-      return availableLocales[localeKey];
-    }
-  }
+  const asked = locale ? availableLocales[locale.substring(0, 2)] : undefined;
 
-  return availableLocales[fallbackLng];
+  // `fallbackLng` is typed as any supported language, Breton included, for
+  // which date-fns is not loaded here: English stands in when it is not.
+  return asked ?? availableLocales[fallbackLng] ?? enUS;
 };

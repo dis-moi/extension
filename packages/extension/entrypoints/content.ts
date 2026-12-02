@@ -1,3 +1,4 @@
+import { defineContentScript } from 'wxt/utils/define-content-script';
 import { init } from '../content';
 
 export default defineContentScript({

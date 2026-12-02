@@ -9,7 +9,9 @@ export enum Level {
   FATAL = 5,
 }
 
-interface WindowWithLevel extends Window {
+// The background is a service worker: there is no `window` there, and the
+// level is read off whichever global object exists.
+interface WithLevel {
   BULLES_LOG_LEVEL?: Level;
 }
 
@@ -19,7 +21,7 @@ const defaultLevel =
 const log = (level: Level, messages: unknown[]) => {
   const { BULLES_LOG_LEVEL } = (
     typeof window !== 'undefined' ? window : globalThis
-  ) as WindowWithLevel;
+  ) as WithLevel;
   const treshold: Level =
     BULLES_LOG_LEVEL === undefined ? defaultLevel : BULLES_LOG_LEVEL;
   if (level >= treshold) {
