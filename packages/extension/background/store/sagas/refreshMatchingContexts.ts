@@ -1,3 +1,4 @@
+import { SagaIterator } from 'redux-saga';
 import { call, put, select, take, takeEvery } from 'redux-saga/effects';
 import {
   receivedMatchingContexts,
@@ -23,8 +24,9 @@ const callAndRetry = createCallAndRetry({
 
 export function* fetchMatchingContextsForContributor(
   contributorId: ContributorId,
-) {
-  const matchingContexts = yield callAndRetry(
+): SagaIterator {
+  const matchingContexts = yield call(
+    callAndRetry,
     fetchMatchingContexts,
     contributorId,
   );

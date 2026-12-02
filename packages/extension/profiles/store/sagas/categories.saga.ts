@@ -1,3 +1,4 @@
+import { SagaIterator } from 'redux-saga';
 import { put, call, takeLatest } from 'redux-saga/effects';
 import {
   FETCH_CATEGORIES_REQUEST,
@@ -6,13 +7,14 @@ import {
   fetchCategoriesSuccess,
 } from 'libs/store/actions/categories';
 import fetchCategories from 'libs/api/fetchCategories';
+import asError from 'libs/utils/asError';
 
-function* fetchCategoriesSaga() {
+function* fetchCategoriesSaga(): SagaIterator {
   try {
     const categories = yield call(fetchCategories);
     yield put(fetchCategoriesSuccess(categories));
   } catch (e) {
-    yield put(fetchCategoriesFailure(e));
+    yield put(fetchCategoriesFailure(asError(e)));
   }
 }
 

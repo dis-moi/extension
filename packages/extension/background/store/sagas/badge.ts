@@ -17,6 +17,7 @@ import {
 } from 'libs/store/actions';
 import { getNumberOfUnreadNoticesOnTab } from 'app/background/store/selectors';
 import { getNumberOfNoticesOnTab } from 'app/background/store/selectors/tabs';
+import asError from 'libs/utils/asError';
 
 type BadgeImpactingAction = (
   | MarkNoticeReadAction
@@ -50,7 +51,7 @@ export const updateBadgeSaga = (badgeTheme: BadgeTheme) =>
         action.meta.tab.id,
       );
     } catch (e) {
-      badgeUpdateFailed(e);
+      badgeUpdateFailed(asError(e));
     }
   };
 

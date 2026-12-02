@@ -130,16 +130,20 @@ export interface FormMeta {
   reject: (...args: any[]) => void;
 }
 
+// Each optional key also admits `undefined`. The call sites build these
+// from values that may be missing (`{ receiver: meta?.sender }`), and the
+// action then crosses a port as JSON, where a key holding `undefined` and
+// an absent key are the same thing. The type says what the wire does.
 export interface ActionMeta {
-  sendToBackground?: boolean;
-  sendToTab?: boolean;
+  sendToBackground?: boolean | undefined;
+  sendToTab?: boolean | undefined;
   action?: unknown;
-  external?: boolean;
-  receiver?: MessageSender;
-  sender?: MessageSender;
-  from?: From;
-  fromText?: string;
-  tab?: Tab;
+  external?: boolean | undefined;
+  receiver?: MessageSender | undefined;
+  sender?: MessageSender | undefined;
+  from?: From | undefined;
+  fromText?: string | undefined;
+  tab?: Tab | undefined;
 }
 
 export interface ActionMetaWithTab extends ActionMeta {

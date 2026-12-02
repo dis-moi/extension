@@ -3,6 +3,7 @@ import { call, delay } from 'redux-saga/effects';
 import * as R from 'ramda';
 import secondsToMilliseconds from 'libs/utils/secondsToMilliseconds';
 import minutesToMilliseconds from 'libs/utils/minutesToMilliseconds';
+import asError from 'libs/utils/asError';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyFunction = (...args: any[]) => any;
@@ -36,7 +37,7 @@ export const createCallAndRetry = (givenOptions: Partial<Options>) =>
         return yield call(fn, ...args);
       } catch (e) {
         if ('onError' in options && options.onError) {
-          yield call(options.onError, e, attemptNumber);
+          yield call(options.onError, asError(e), attemptNumber);
         }
         if (
           !options.maximumAttempts ||
@@ -57,7 +58,7 @@ export const createCallAndRetry = (givenOptions: Partial<Options>) =>
           );
         } else {
           if ('onFinalError' in options && options.onFinalError) {
-            yield call(options.onFinalError, e, attemptNumber);
+            yield call(options.onFinalError, asError(e), attemptNumber);
           }
           throw e;
         }

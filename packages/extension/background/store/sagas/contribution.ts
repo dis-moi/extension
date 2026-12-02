@@ -6,6 +6,7 @@ import {
   SubmitContributionAction,
 } from 'libs/store/actions/contribution';
 import postContribution from 'libs/api/postContribution';
+import asError from 'libs/utils/asError';
 
 export function* submitContributionSaga({
   payload: contribution,
@@ -15,7 +16,7 @@ export function* submitContributionSaga({
     yield call(postContribution, contribution);
     yield put(contributionSubmitted(contribution, { tab }));
   } catch (e) {
-    yield put(contributionSubmissionFailed(e, { tab }));
+    yield put(contributionSubmissionFailed(asError(e), { tab }));
   }
 }
 

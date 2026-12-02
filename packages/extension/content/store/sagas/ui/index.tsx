@@ -1,4 +1,5 @@
 import React from 'react';
+import { SagaIterator } from 'redux-saga';
 import {
   all,
   call,
@@ -35,6 +36,7 @@ import { append, create, hide, show } from 'app/content/extensionIframe';
 import { getTheme } from 'libs/facets/getTheme';
 import App from 'app/content/App';
 import { history } from 'app/content/store';
+import asError from 'libs/utils/asError';
 import {
   getNoticesToDisplay,
   getPathname,
@@ -50,7 +52,7 @@ const iframe = create(theme.iframe.style);
 let contentDocument: Document;
 let root: Root | null = null;
 
-export function* openSaga({ payload: openedFrom }: OpenAction) {
+export function* openSaga({ payload: openedFrom }: OpenAction): SagaIterator {
   try {
     const isOpen = yield select(isNotificationOpen);
     const isMounted = yield select(isNotificationMounted);
@@ -85,11 +87,11 @@ export function* openSaga({ payload: openedFrom }: OpenAction) {
       yield put(opened(openedFrom));
     }
   } catch (e) {
-    yield put(openFailed(e));
+    yield put(openFailed(asError(e)));
   }
 }
 
-export function* closeSaga(closeAction: CloseAction) {
+export function* closeSaga(closeAction: CloseAction): SagaIterator {
   try {
     const isOpen = yield select(isNotificationOpen);
     if (isOpen) {
@@ -98,18 +100,20 @@ export function* closeSaga(closeAction: CloseAction) {
       yield put(closed(closeAction.payload.cause));
     }
   } catch (e) {
-    yield put(closeFailed(e));
+    yield put(closeFailed(asError(e)));
   }
 }
 
-export function* noticesFoundSaga() {
+export function* noticesFoundSaga(): SagaIterator {
   const shouldOpen = yield select(hasUnreadNotices);
   if (shouldOpen) {
     yield put(open(OpenFrom.UnreadNotices));
   }
 }
 
-export function* toggleUISaga({ payload: { closeCause } }: ToggleUIAction) {
+export function* toggleUISaga({
+  payload: { closeCause },
+}: ToggleUIAction): SagaIterator {
   const isOpen = yield select(isNotificationOpen);
   if (isOpen) {
     yield put(close(closeCause));
@@ -122,7 +126,7 @@ export function* toggleUISaga({ payload: { closeCause } }: ToggleUIAction) {
   }
 }
 
-export function* loadedSaga() {
+export function* loadedSaga(): SagaIterator {
   const noticesToDisplay = yield select(getNoticesToDisplay);
   yield delay(100);
   yield all(

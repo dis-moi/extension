@@ -1,8 +1,9 @@
-import { PuttableChannel, TakeableChannel } from 'redux-saga';
+import { PuttableChannel, SagaIterator, TakeableChannel } from 'redux-saga';
 import { call, put, take, takeLatest } from 'redux-saga/effects';
 import { disconnected } from 'libs/store/actions/connection';
 import { StandardAction } from 'libs/store/types';
 import Logger from 'libs/utils/Logger';
+import asError from 'libs/utils/asError';
 import createActionChannel from './createActionChannel';
 import postActionSaga from './postAction.saga';
 
@@ -16,7 +17,7 @@ function* watchSaga(
   targetOrigin = '*',
   incomingChannel: PuttableChannel<StandardAction>,
   outgoingChannel: TakeableChannel<StandardAction>,
-) {
+): SagaIterator {
   Logger.info('Initiating watchSaga …');
 
   const windowActionChannel = yield call(
@@ -36,7 +37,7 @@ function* watchSaga(
       yield put(incomingChannel, windowAction);
     }
   } catch (e) {
-    yield put(disconnected(e));
+    yield put(disconnected(asError(e)));
   }
 }
 

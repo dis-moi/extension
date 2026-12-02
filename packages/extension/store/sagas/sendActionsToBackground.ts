@@ -3,6 +3,7 @@ import { AppAction, AppActionWithMeta } from 'libs/store/actions';
 import { createErrorAction } from 'libs/store/actions/helpers';
 import sendMessageToBackground from 'libs/webext/sendMessageToBackground';
 import { Level } from 'libs/utils/Logger';
+import asError from 'libs/utils/asError';
 
 const shouldBeSentToBackground = (action: AppActionWithMeta): boolean =>
   action.meta && action.meta.sendToBackground
@@ -13,7 +14,7 @@ function* sendMessageToBackgroundSaga(action: AppAction) {
   try {
     yield sendMessageToBackground(action);
   } catch (e) {
-    yield put(createErrorAction()(e, { severity: Level.ERROR }));
+    yield put(createErrorAction()(asError(e), { severity: Level.ERROR }));
   }
 }
 

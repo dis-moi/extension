@@ -8,6 +8,7 @@ import {
   SubmitContributionAction,
 } from 'libs/store/actions/contribution';
 import { createSubmissionError } from 'libs/utils/form';
+import asError from 'libs/utils/asError';
 import { history } from '../';
 
 export function* submitContributionSaga({
@@ -40,7 +41,7 @@ export function* submitContributionSaga({
     }
   } catch (e) {
     if (form) {
-      yield call(reject, createSubmissionError(e));
+      yield call(reject, createSubmissionError(asError(e)));
     }
   }
 }

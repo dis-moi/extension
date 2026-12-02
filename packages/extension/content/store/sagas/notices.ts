@@ -1,3 +1,4 @@
+import { SagaIterator } from 'redux-saga';
 import { all, put, select, takeEvery, takeLatest } from 'redux-saga/effects';
 import * as R from 'ramda';
 import { StatefulNotice } from '@dismoi/domain/notice';
@@ -16,20 +17,21 @@ import {
   UnfoldNoticeAction,
 } from 'libs/store/actions';
 import { createErrorAction } from 'libs/store/actions/helpers';
+import asError from 'libs/utils/asError';
 import { getNotices, hasNoticesToDisplay, isOpen } from '../selectors';
 
-export function* closeIfNoMoreNoticeToDisplaySaga() {
+export function* closeIfNoMoreNoticeToDisplaySaga(): SagaIterator {
   try {
     const hasNotices = yield select(hasNoticesToDisplay);
     if (!hasNotices) {
       yield put(close(CloseCause.NoMoreNotice));
     }
   } catch (e) {
-    yield put(createErrorAction()(e));
+    yield put(createErrorAction()(asError(e)));
   }
 }
 
-function* markNoticesReadSaga() {
+function* markNoticesReadSaga(): SagaIterator {
   const notices = yield select(getNotices);
   yield all(
     notices.map(({ id }: StatefulNotice) =>
@@ -38,7 +40,9 @@ function* markNoticesReadSaga() {
   );
 }
 
-function* markNoticeReadSaga(unfoldNoticeAction: UnfoldNoticeAction) {
+function* markNoticeReadSaga(
+  unfoldNoticeAction: UnfoldNoticeAction,
+): SagaIterator {
   const notices = yield select(getNotices);
   const unfoldedNotice: StatefulNotice = notices.find(
     R.propEq('id', unfoldNoticeAction.payload),
@@ -59,7 +63,7 @@ export const isClosedByButtonAction = (action: AppAction) =>
 export const isChangeOnNoticeAction = (action: AppAction) =>
   action.type === MARK_NOTICE_READ || action.type === FEEDBACK_ON_NOTICE;
 
-function* closeUISaga() {
+function* closeUISaga(): SagaIterator {
   const open = yield select(isOpen);
   if (open) {
     yield put(close(CloseCause.NoMoreNotice));

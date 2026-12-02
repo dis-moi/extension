@@ -1,3 +1,4 @@
+import { SagaIterator } from 'redux-saga';
 import { call, put, takeLatest } from 'redux-saga/effects';
 import {
   fetchContributorFailure,
@@ -9,15 +10,16 @@ import {
 } from 'libs/store/actions/contributor';
 import fetchContributor from 'libs/api/fetchContributor';
 import { fetchNoticesRequest } from 'libs/store/actions';
+import asError from 'libs/utils/asError';
 
 function* fetchContributorSaga({
   payload: contributorId,
-}: FetchContributorRequestAction) {
+}: FetchContributorRequestAction): SagaIterator {
   try {
     const contributor = yield call(fetchContributor, contributorId);
     yield put(fetchContributorSuccess(contributor));
   } catch (e) {
-    yield put(fetchContributorFailure(e));
+    yield put(fetchContributorFailure(asError(e)));
   }
 }
 

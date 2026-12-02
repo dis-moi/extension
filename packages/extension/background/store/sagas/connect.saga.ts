@@ -1,3 +1,4 @@
+import { SagaIterator } from 'redux-saga';
 import { fork, put, take } from 'redux-saga/effects';
 import {
   CONNECT,
@@ -9,10 +10,11 @@ import { AppActionWithMeta } from 'libs/store/actions';
 import compareMessageSender from 'libs/webext/compareMessageSender';
 import createMessageSender from 'libs/webext/createMessageSender';
 import Logger from 'libs/utils/Logger';
+import asError from 'libs/utils/asError';
 
 type MessageSender = browser.runtime.MessageSender;
 
-export default function* connectSaga() {
+export default function* connectSaga(): SagaIterator {
   try {
     while (true) {
       const { payload: port } = yield take(CONNECT);
@@ -31,6 +33,6 @@ export default function* connectSaga() {
       }
     }
   } catch (e) {
-    yield put(disconnected(e));
+    yield put(disconnected(asError(e)));
   }
 }

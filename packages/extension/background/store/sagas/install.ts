@@ -1,6 +1,7 @@
 import { SagaIterator } from 'redux-saga';
 import { takeLatest, select, put, call } from 'redux-saga/effects';
 import { captureException } from 'libs/utils/sentry';
+import asError from 'libs/utils/asError';
 import { optionsRequested } from 'libs/store/actions';
 import {
   INSTALLED,
@@ -49,7 +50,7 @@ export function* installedSaga({
       yield put(optionsRequested({ params: { pk_campaign: 'installed' } }));
     }
   } catch (e) {
-    captureException(e);
+    captureException(asError(e));
   }
 }
 

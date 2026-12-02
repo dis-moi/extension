@@ -1,4 +1,4 @@
-import { channel } from 'redux-saga';
+import { channel, SagaIterator } from 'redux-saga';
 import {
   actionChannel,
   call,
@@ -19,7 +19,9 @@ function* dispatchReceivedActionSaga(action: AppAction) {
   yield put(stripReceiverMeta(action));
 }
 
-export default function* windowConnectionSaga(targetOrigin = '*') {
+export default function* windowConnectionSaga(
+  targetOrigin = '*',
+): SagaIterator {
   const incomingChannel = yield call(channel);
   const outgoingChannel = yield actionChannel(
     ({ meta }: AppActionWithMeta) => meta?.receiver?.id === extensionId,

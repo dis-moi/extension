@@ -1,4 +1,5 @@
 import { match as Match, matchPath } from 'react-router';
+import { SagaIterator } from 'redux-saga';
 import { cancel, fork, ForkEffect, take } from 'redux-saga/effects';
 import { LOCATION_CHANGE, LocationChangeAction } from 'libs/store/router';
 
@@ -8,7 +9,7 @@ const takeLatestLocationChange = <
   paths: string[],
   worker: (match: Match<Params>) => void,
 ): ForkEffect =>
-  fork(function* () {
+  fork(function* (): SagaIterator {
     let lastTask;
     while (true) {
       const action: LocationChangeAction = yield take(LOCATION_CHANGE);

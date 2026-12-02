@@ -7,6 +7,7 @@ import {
   updateInstallationDetails,
 } from 'libs/store/actions/install';
 import { getInstallationDetails } from 'app/background/store/selectors/installationDetails';
+import asError from 'libs/utils/asError';
 
 export function* fetchInstallationDetailsSaga({
   meta,
@@ -21,7 +22,7 @@ export function* fetchInstallationDetailsSaga({
     );
   } catch (e) {
     yield put(
-      fetchInstallationDetailsFailure(e, {
+      fetchInstallationDetailsFailure(asError(e), {
         receiver: meta?.sender,
       }),
     );

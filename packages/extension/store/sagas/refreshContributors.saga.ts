@@ -1,4 +1,5 @@
-import { put } from 'redux-saga/effects';
+import { SagaIterator } from 'redux-saga';
+import { call, put } from 'redux-saga/effects';
 import { createCallAndRetry } from 'libs/store/sagas/effects/callAndRetry';
 import {
   receivedContributors,
@@ -19,14 +20,14 @@ const filterAccessibleContributors = (
     ? contributors.filter((c) => ACCESSIBLE_CONTRIBUTORS_IDS.includes(c.id))
     : contributors;
 
-export default function* refreshContributorsSaga() {
+export default function* refreshContributorsSaga(): SagaIterator {
   const callAndRetry = createCallAndRetry({
     maximumRetryDelayInMinutes: 10,
     onError: function* (error: Error) {
       yield put(refreshContributorsFailed(error));
     },
   });
-  const contributors = yield callAndRetry(fetchContributors);
+  const contributors = yield call(callAndRetry, fetchContributors);
 
   if (contributors) {
     const accessibleContributors = filterAccessibleContributors(contributors);

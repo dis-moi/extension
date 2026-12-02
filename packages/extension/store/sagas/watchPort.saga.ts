@@ -1,3 +1,4 @@
+import { SagaIterator } from 'redux-saga';
 import {
   put,
   call,
@@ -39,7 +40,7 @@ function* watchPortSaga(
   pattern: ActionPattern,
   port: Port,
   sender?: MessageSender,
-) {
+): SagaIterator {
   const portChannel = yield call(createPortChannel, port);
   const postPortActionSagaTaker = yield takeLatest(
     pattern,

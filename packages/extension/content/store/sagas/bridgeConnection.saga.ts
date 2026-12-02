@@ -1,3 +1,4 @@
+import { SagaIterator } from 'redux-saga';
 import { call, takeEvery, take } from 'redux-saga/effects';
 import Logger from 'libs/utils/Logger';
 import {
@@ -13,7 +14,9 @@ import stripReceiverMeta from 'libs/store/stripReceiverMeta';
 
 type Port = browser.runtime.Port;
 
-export default function* bridgeConnectionSaga(targetOrigin = '*') {
+export default function* bridgeConnectionSaga(
+  targetOrigin = '*',
+): SagaIterator {
   const extensionId = browser.runtime.id;
   const profilesWindowActionMatcher = (action: StandardAction) =>
     (action?.meta as MetaWithReceiver)?.receiver?.id === extensionId &&

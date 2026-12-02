@@ -1,17 +1,18 @@
 import { call, put, take } from '@redux-saga/core/effects';
-import { eventChannel } from '@redux-saga/core';
+import { eventChannel, SagaIterator } from '@redux-saga/core';
 import { createErrorAction } from 'libs/store/actions/helpers';
 import createActionListener from 'libs/webext/createActionListener';
 import { Level } from 'libs/utils/Logger';
+import asError from 'libs/utils/asError';
 
-function* watchBrowserActionSaga() {
+function* watchBrowserActionSaga(): SagaIterator {
   const channel = yield call(() => eventChannel(createActionListener));
 
   while (true) {
     try {
       yield put(yield take(channel));
     } catch (e) {
-      yield put(createErrorAction()(e, { severity: Level.ERROR }));
+      yield put(createErrorAction()(asError(e), { severity: Level.ERROR }));
     }
   }
 }

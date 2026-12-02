@@ -25,13 +25,14 @@ import {
 } from 'libs/store/actions/subscriptions';
 import { asArray } from 'libs/utils/env';
 import { ContributorId } from '@dismoi/domain/contributor';
+import asError from 'libs/utils/asError';
 import { loginSaga } from './user.saga';
 
 const PRESELECTED_CONTRIBUTORS_IDS = asArray<ContributorId>(
   process.env.PRESELECTED_CONTRIBUTORS_IDS,
 );
 
-function* postSubscriptionsSaga() {
+function* postSubscriptionsSaga(): SagaIterator {
   const extensionId = yield call(loginSaga);
   const subscriptions = yield select(getSubscriptions);
 
@@ -39,7 +40,7 @@ function* postSubscriptionsSaga() {
     maximumAttempts: 10,
   });
 
-  yield callAndRetry(postSubscriptions, { extensionId, subscriptions });
+  yield call(callAndRetry, postSubscriptions, { extensionId, subscriptions });
 }
 
 function* subscribeSaga({ payload: contributorId, meta }: ContributorAction) {
@@ -47,7 +48,7 @@ function* subscribeSaga({ payload: contributorId, meta }: ContributorAction) {
     yield call(postSubscriptionsSaga);
     yield put(subscribed(contributorId, { receiver: meta?.sender }));
   } catch (e) {
-    yield put(subscribeFailed(e, { receiver: meta?.sender }));
+    yield put(subscribeFailed(asError(e), { receiver: meta?.sender }));
   }
 }
 
@@ -56,7 +57,7 @@ function* unsubscribeSaga({ payload: contributorId, meta }: ContributorAction) {
     yield call(postSubscriptionsSaga);
     yield put(unsubscribed(contributorId, { receiver: meta?.sender }));
   } catch (e) {
-    yield put(unsubscribedFailed(e, { receiver: meta?.sender }));
+    yield put(unsubscribedFailed(asError(e), { receiver: meta?.sender }));
   }
 }
 
@@ -70,7 +71,9 @@ export function* fetchSubscriptionsSaga({
       fetchSubscriptionsSuccess(subscriptions, { receiver: meta?.sender }),
     );
   } catch (e) {
-    yield put(fetchSubscriptionsFailure(e, { receiver: meta?.sender }));
+    yield put(
+      fetchSubscriptionsFailure(asError(e), { receiver: meta?.sender }),
+    );
   }
 }
 

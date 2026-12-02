@@ -1,3 +1,4 @@
+import { SagaIterator } from 'redux-saga';
 import { put, select, takeEvery, takeLatest } from 'redux-saga/effects';
 import { FETCH_NOTICES_REQUEST, fetchNoticesRequest } from 'libs/store/actions';
 import fetchNoticesSaga from 'app/profiles/store/sagas/fetchNotices.saga';
@@ -25,7 +26,7 @@ function* fetchContributorNoticesSaga({
 
 function* fetchMoreContributorNoticesSaga({
   payload: contributorId,
-}: FetchMoreContributorNoticesAction) {
+}: FetchMoreContributorNoticesAction): SagaIterator {
   const offset =
     CONTRIBUTOR_NOTICES_BY_PAGE +
     (yield select(getNoticesOffset, contributorId));

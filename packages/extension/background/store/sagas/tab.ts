@@ -1,3 +1,4 @@
+import { SagaIterator } from 'redux-saga';
 import { all, call, put, select, takeEvery } from 'redux-saga/effects';
 import * as R from 'ramda';
 import i18n from 'i18next';
@@ -53,6 +54,7 @@ import {
 } from 'app/background/store/selectors/resources';
 import { getNbSubscriptions } from 'app/background/store/selectors/subscriptions.selectors';
 import { FACET_NAME } from '@dismoi/domain';
+import asError from 'libs/utils/asError';
 import serviceMessageSaga from './serviceMessage.saga';
 import sendToTabSaga from './lib/sendToTab.saga';
 
@@ -70,7 +72,7 @@ export function* restrictTabSaga(tab: Tab) {
   yield call(resetBadge, tab.id);
 }
 
-export function* tabSaga({ meta: { tab } }: TabAction) {
+export function* tabSaga({ meta: { tab } }: TabAction): SagaIterator {
   try {
     const tabAuthorized = yield select(isTabAuthorized(tab));
     if (tabAuthorized) {
@@ -79,11 +81,13 @@ export function* tabSaga({ meta: { tab } }: TabAction) {
       yield call(restrictTabSaga, tab);
     }
   } catch (e) {
-    yield put(createErrorAction()(e));
+    yield put(createErrorAction()(asError(e)));
   }
 }
 
-export function* matchContextSaga({ meta: { tab } }: MatchContextAction) {
+export function* matchContextSaga({
+  meta: { tab },
+}: MatchContextAction): SagaIterator {
   try {
     yield put(clearServiceMessage(tab));
 
@@ -101,14 +105,14 @@ export function* matchContextSaga({ meta: { tab } }: MatchContextAction) {
       yield put(contextNotTriggered(contextsMatchingUrlAndContent, tab));
     }
   } catch (e) {
-    yield put(matchContextFailure(e, tab));
+    yield put(matchContextFailure(asError(e), tab));
   }
 }
 
 export const contextTriggeredSaga = function* ({
   payload: triggeredContexts,
   meta: { tab },
-}: ContextTriggeredAction) {
+}: ContextTriggeredAction): SagaIterator {
   try {
     const installationDetails = yield select(getInstallationDetails);
     yield put(init(installationDetails, tab));
@@ -122,7 +126,8 @@ export const contextTriggeredSaga = function* ({
 
     const callAndRetry = createCallAndRetry({ maximumAttempts: 5 });
 
-    const notices: NoticeWithContributor[] | undefined = yield callAndRetry(
+    const notices: NoticeWithContributor[] | undefined = yield call(
+      callAndRetry,
       fetchNoticesByUrls,
       toFetch,
     );
@@ -164,13 +169,13 @@ export const contextTriggeredSaga = function* ({
       ignoredNotices.map((notice) => put(noticeIgnored(notice, tab.url))),
     );
   } catch (e) {
-    yield put(contextTriggerFailure(e, tab));
+    yield put(contextTriggerFailure(asError(e), tab));
   }
 };
 
 export const contextNotTriggeredSaga = function* ({
   meta: { tab },
-}: ContextNotTriggeredAction) {
+}: ContextNotTriggeredAction): SagaIterator {
   try {
     const tosAccepted = yield select(areTosAccepted);
     const nbSubscriptions = yield select(getNbSubscriptions);
@@ -181,7 +186,7 @@ export const contextNotTriggeredSaga = function* ({
       return;
     }
   } catch (e) {
-    yield put(createErrorAction()(e, { severity: Level.ERROR }));
+    yield put(createErrorAction()(asError(e), { severity: Level.ERROR }));
   }
 };
 

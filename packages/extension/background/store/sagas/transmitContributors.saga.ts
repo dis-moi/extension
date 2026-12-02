@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { takeEvery, select, fork } from 'redux-saga/effects';
+import { SagaIterator } from 'redux-saga';
+import { takeEvery, select, fork, call } from 'redux-saga/effects';
 import Tab from '@dismoi/domain/tab';
 import {
   contributorsTransmitted,
@@ -14,13 +15,13 @@ import { getContributorsWithSubscriptionState } from 'app/background/store/selec
 import { getTabsList } from 'app/background/store/selectors/tabs';
 import sendToTabSaga from './lib/sendToTab.saga';
 
-function* sendContributorsToTab(tab: browser.tabs.Tab & Tab) {
+function* sendContributorsToTab(tab: browser.tabs.Tab & Tab): SagaIterator {
   const contributors = yield select(getContributorsWithSubscriptionState);
   const contributorsTransmittedAction = assocMetaIfNotGiven(
     'tab',
     tab,
   )(contributorsTransmitted(contributors));
-  yield sendToTabSaga(tab, contributorsTransmittedAction);
+  yield call(sendToTabSaga, tab, contributorsTransmittedAction);
 }
 
 function* sendContributorsBackToTab(action: ListeningActionsReadyAction) {
@@ -28,7 +29,7 @@ function* sendContributorsBackToTab(action: ListeningActionsReadyAction) {
   yield sendContributorsToTab(tab);
 }
 
-function* updateContributorsInTabs() {
+function* updateContributorsInTabs(): SagaIterator {
   for (const tab of yield select(getTabsList)) {
     yield fork(sendContributorsToTab, tab);
   }

@@ -1,3 +1,4 @@
+import { SagaIterator } from 'redux-saga';
 import { takeLatest, call, put, select } from 'redux-saga/effects';
 import Tab from '@dismoi/domain/tab';
 import openOptions, { getOptionsUrl } from 'libs/webext/openOptionsTab';
@@ -8,10 +9,11 @@ import {
   OptionsRequestedAction,
 } from 'libs/store/actions';
 import { getOptionsTab } from 'app/background/store/selectors/tabs';
+import asError from 'libs/utils/asError';
 
 function* openOptionsSaga({
   payload: { pathname, params },
-}: OptionsRequestedAction) {
+}: OptionsRequestedAction): SagaIterator {
   try {
     let tab = yield select(getOptionsTab);
     const url = getOptionsUrl(pathname, params);
@@ -34,7 +36,7 @@ function* openOptionsSaga({
       yield put(optionsTabOpened({ ...(tab as Tab), url }));
     }
   } catch (error) {
-    yield put(optionsTabOpenFailed(error));
+    yield put(optionsTabOpenFailed(asError(error)));
   }
 }
 

@@ -5,6 +5,7 @@ import Tab from '@dismoi/domain/tab';
 import Logger from 'libs/utils/Logger';
 import sendToTab from 'libs/webext/sendActionToTab';
 import isAuthorizedTab from 'libs/webext/isAuthorizedTab';
+import asError from 'libs/utils/asError';
 
 const MAX_RETRIES = 5;
 
@@ -20,7 +21,9 @@ function* trySendToTab(
   } catch (error) {
     if (remainingRetries > 1) {
       Logger.debug(
-        `Could not communicate with tab ${tab.id} because ${error.message}, will retry ...`,
+        `Could not communicate with tab ${tab.id} because ${
+          asError(error).message
+        }, will retry ...`,
         error,
       );
       yield delay(200);

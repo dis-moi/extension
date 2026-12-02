@@ -1,5 +1,5 @@
 import { call, put, take, select } from '@redux-saga/core/effects';
-import { eventChannel } from '@redux-saga/core';
+import { eventChannel, SagaIterator } from '@redux-saga/core';
 import createActivatedTabListener from 'libs/webext/createActivatedTabListener';
 import { tabActivated } from 'libs/store/actions';
 import { createErrorAction } from 'libs/store/actions/helpers';
@@ -8,8 +8,9 @@ import { resetBadge } from '@dismoi/domain/badge';
 import { isOptionsPage } from 'libs/webext/createMessageHandler';
 import { Level } from 'libs/utils/Logger';
 import { getTabById } from 'app/background/store/selectors/tabs';
+import asError from 'libs/utils/asError';
 
-export default function* () {
+export default function* (): SagaIterator {
   const channel = yield call(() => eventChannel(createActivatedTabListener));
 
   while (true) {
@@ -30,7 +31,7 @@ export default function* () {
         yield call(disable, tab);
       }
     } catch (e) {
-      yield put(createErrorAction()(e, { severity: Level.ERROR }));
+      yield put(createErrorAction()(asError(e), { severity: Level.ERROR }));
     }
   }
 }

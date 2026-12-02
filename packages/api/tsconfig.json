@@ -10,9 +10,7 @@
     // compiles it, Vitest transforms it - so strict ESM resolution would
     // bring nothing.
     "verbatimModuleSyntax": true,
-    "types": ["node"],
-    "exactOptionalPropertyTypes": true,
-    "noUncheckedIndexedAccess": true
+    "types": ["node"]
   },
   "include": ["./**/*.ts"],
   "exclude": ["./test/fixtures/**"]

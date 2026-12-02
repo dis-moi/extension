@@ -1,12 +1,14 @@
+import { SagaIterator } from 'redux-saga';
 import { call, delay, fork, put, select, takeLatest } from 'redux-saga/effects';
 import { AppActionWithMeta } from 'libs/store/actions';
 import { connect, CONNECT, disconnected } from 'libs/store/actions/connection';
 import watchPortSaga from 'libs/store/sagas/watchPort.saga';
 import Logger from 'libs/utils/Logger';
 import extensionId from 'app/profiles/extensionId';
+import asError from 'libs/utils/asError';
 import { isConnected, isConnecting } from '../selectors/connection';
 
-export function* connectSaga() {
+export function* connectSaga(): SagaIterator {
   Logger.info(`Connecting to extension ${extensionId}`);
 
   try {
@@ -23,11 +25,11 @@ export function* connectSaga() {
       port,
     );
   } catch (e) {
-    yield put(disconnected(e));
+    yield put(disconnected(asError(e)));
   }
 }
 
-function* attemptToConnectPeriodicallySaga() {
+function* attemptToConnectPeriodicallySaga(): SagaIterator {
   const attemptInterval = 5000;
   while (true) {
     const connecting = yield select(isConnecting);

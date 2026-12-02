@@ -1,3 +1,4 @@
+import { SagaIterator } from 'redux-saga';
 import { call, put } from 'redux-saga/effects';
 import {
   fetchNoticesFailure,
@@ -9,6 +10,7 @@ import { fetchNotice, fetchNotices } from 'libs/api/fetchNotice';
 import { Notice } from '@dismoi/domain/notice';
 import { ContributorId } from '@dismoi/domain/contributor';
 import { CONTRIBUTOR_NOTICES_BY_PAGE } from 'app/profiles/store/sagas/notices.saga';
+import asError from 'libs/utils/asError';
 
 interface PayloadWithUrl {
   url: string;
@@ -16,7 +18,7 @@ interface PayloadWithUrl {
 
 export default function* fetchNoticesSaga({
   payload,
-}: FetchNoticesRequestAction) {
+}: FetchNoticesRequestAction): SagaIterator {
   try {
     if ('url' in payload && (payload as PayloadWithUrl).url) {
       const notices = [
@@ -41,6 +43,6 @@ export default function* fetchNoticesSaga({
       );
     }
   } catch (e) {
-    yield put(fetchNoticesFailure(e, {}));
+    yield put(fetchNoticesFailure(asError(e), {}));
   }
 }

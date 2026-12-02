@@ -1,3 +1,4 @@
+import { SagaIterator } from 'redux-saga';
 import { put, select } from 'redux-saga/effects';
 import * as R from 'ramda';
 import i18n from 'i18next';
@@ -10,6 +11,7 @@ import { Level } from 'libs/utils/Logger';
 import { getServiceMessageLastShowDate } from 'app/background/store/selectors/serviceMessage.selectors';
 import { getNbSubscriptions } from 'app/background/store/selectors/subscriptions.selectors';
 import { areTosAccepted } from 'app/background/store/selectors/prefs';
+import asError from 'libs/utils/asError';
 
 export const buildMessages = (messages: string[], nbNotices = 0): string[] => {
   const firstMessage =
@@ -20,7 +22,10 @@ export const buildMessages = (messages: string[], nbNotices = 0): string[] => {
   return R.prepend(firstMessage, messages);
 };
 
-export default function* serviceMessageSaga(tab: Tab, nbNotices = 0) {
+export default function* serviceMessageSaga(
+  tab: Tab,
+  nbNotices = 0,
+): SagaIterator {
   try {
     const tosAccepted = yield select(areTosAccepted);
     const nbSubscriptions = yield select(getNbSubscriptions);
@@ -46,6 +51,6 @@ export default function* serviceMessageSaga(tab: Tab, nbNotices = 0) {
       yield put(open(OpenFrom.ServiceMessage, tab));
     }
   } catch (e) {
-    yield put(createErrorAction()(e, { severity: Level.ERROR }));
+    yield put(createErrorAction()(asError(e), { severity: Level.ERROR }));
   }
 }
