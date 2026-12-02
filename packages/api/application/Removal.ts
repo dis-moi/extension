@@ -1,5 +1,5 @@
 import { Effect } from 'effect';
-import { storagePath } from '../domain/UploadedImage';
+import { storagePath } from '@dismoi/domain/UploadedImage';
 import { Files } from './Files';
 import { Moderation } from './Moderation';
 

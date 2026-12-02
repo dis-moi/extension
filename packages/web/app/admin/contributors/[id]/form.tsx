@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useFormState } from 'react-dom';
 import type { EditableContributor } from '@dismoi/api/application/Supervision';
-import { thumbnailStoragePath } from '@dismoi/api/domain/UploadedImage';
+import { thumbnailStoragePath } from '@dismoi/domain/UploadedImage';
 import {
   SubmitButton,
   Confirmation,

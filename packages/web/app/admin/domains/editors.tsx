@@ -6,7 +6,7 @@ import type {
   DomainEntry,
   DomainsSetEntry,
 } from '@dismoi/api/application/Catalogue';
-import { prettyName } from '@dismoi/api/domain/CatalogueSubmission';
+import { prettyName } from '@dismoi/domain/CatalogueSubmission';
 import { Confirmation, Rejection, RemoveButton, SubmitButton } from '../fields';
 import { number } from '../format';
 import type { SaveResult } from '../form';

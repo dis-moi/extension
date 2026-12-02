@@ -1,20 +1,20 @@
 import { createRequire } from 'node:module';
 import { Effect, Layer } from 'effect';
-import { Files } from '../../application/Files';
-import { Images, type ServedImage } from '../../application/Images';
 import {
   boxOfFilter,
   FILTERS,
   pngCompressionLevel,
   transformation,
-} from '../../domain/Thumbnail';
+} from '@dismoi/domain/Thumbnail';
 import {
   contentType,
   formatOfName,
   storagePath,
   thumbnailStoragePath,
   type ImageFormat,
-} from '../../domain/UploadedImage';
+} from '@dismoi/domain/UploadedImage';
+import { Files } from '../../application/Files';
+import { Images, type ServedImage } from '../../application/Images';
 
 // The dimensions and the format of the PHP are reproduced; the bytes are not,
 // GD resampling bilinearly where libvips uses Lanczos.

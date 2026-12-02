@@ -4,7 +4,7 @@ import { layer } from '@effect/vitest';
 import { assert } from '@effect/vitest';
 import { Effect } from 'effect';
 import { SqlClient } from 'effect/sql';
-import { renderMessage, stripMessage } from '../../domain/Message';
+import { renderMessage, stripMessage } from '@dismoi/domain/Message';
 import { DatabaseLive } from '../../infrastructure/sql/Database';
 
 // The eight examples of the PHP test do not cover urllinker: detecting a

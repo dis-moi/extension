@@ -1,4 +1,4 @@
-import type { Visibility } from '../domain/NoticeVisibility';
+import type { Visibility } from '@dismoi/domain/NoticeVisibility';
 
 // A wall-clock time as MySQL stores it, with no zone. It stays a string
 // until presentation: converting it here would mean choosing a zone in the

@@ -1,4 +1,7 @@
-import { IMAGE_DIRECTORIES, type ImageField } from '../../domain/UploadedImage';
+import {
+  IMAGE_DIRECTORIES,
+  type ImageField,
+} from '@dismoi/domain/UploadedImage';
 
 // These addresses are persisted in the chrome.storage.sync of installed
 // extensions: their shape cannot change.

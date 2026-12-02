@@ -5,7 +5,7 @@ import type { EditableContext } from '@dismoi/api/application/Supervision';
 import {
   tryTargeting,
   type TargetingVerdict,
-} from '@dismoi/api/domain/TargetingAttempt';
+} from '@dismoi/domain/TargetingAttempt';
 
 // regex_validator.js of the former administration only checked the syntax,
 // so a pattern that was valid but matched nothing went through unflagged.

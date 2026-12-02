@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { Effect, Layer } from 'effect';
 import { HttpRouter, HttpServer } from 'effect/http';
-import { RATING_TYPES } from '../../domain/RatingType';
+import { RATING_TYPES } from '@dismoi/domain/rating';
 import { V3Reads, type AskedPage } from '../../application/V3Reads';
 import { V3Writes, type AskedRating } from '../../application/V3Writes';
 import { RoutesV3 } from './routes';

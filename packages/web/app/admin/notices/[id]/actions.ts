@@ -13,10 +13,7 @@ import {
   removeNoticeScreenshot,
   uploadNoticeScreenshot,
 } from '@dismoi/api/application/UploadAnImage';
-import {
-  VISIBILITIES,
-  type Visibility,
-} from '@dismoi/api/domain/NoticeVisibility';
+import { VISIBILITIES, type Visibility } from '@dismoi/domain/NoticeVisibility';
 import { run } from '../../../../lib/effect';
 import {
   checkbox,

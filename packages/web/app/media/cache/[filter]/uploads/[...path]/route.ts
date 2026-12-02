@@ -1,7 +1,7 @@
 import { Effect } from 'effect';
 import { Images } from '@dismoi/api/application/Images';
-import { isFilterName } from '@dismoi/api/domain/Thumbnail';
-import { parseUploadPath } from '@dismoi/api/domain/UploadedImage';
+import { isFilterName } from '@dismoi/domain/Thumbnail';
+import { parseUploadPath } from '@dismoi/domain/UploadedImage';
 import { run } from '@dismoi/web/lib/effect';
 import { imageResponse } from '@dismoi/web/lib/image';
 

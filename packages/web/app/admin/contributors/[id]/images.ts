@@ -1,5 +1,5 @@
 import type { EditableContributor } from '@dismoi/api/application/Supervision';
-import type { ContributorImageField } from '@dismoi/api/domain/UploadedImage';
+import type { ContributorImageField } from '@dismoi/domain/UploadedImage';
 
 // Shared between the form and the action: the name of the field is their
 // only meeting point, and separating them would make the upload fail in

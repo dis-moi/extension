@@ -1,5 +1,10 @@
 import { Effect, Layer } from 'effect';
 import { SqlClient } from 'effect/sql';
+import {
+  domainsSetViolations,
+  domainViolations,
+  restrictedContextViolations,
+} from '@dismoi/domain/CatalogueSubmission';
 import { InvalidFields } from '../../application/InvalidFields';
 import {
   Catalogue,
@@ -12,11 +17,6 @@ import {
   type SubmittedDomain,
   type SubmittedDomainsSet,
 } from '../../application/Catalogue';
-import {
-  domainsSetViolations,
-  domainViolations,
-  restrictedContextViolations,
-} from '../../domain/CatalogueSubmission';
 import { containing } from './likePattern';
 import { simpleArray } from './simpleArray';
 

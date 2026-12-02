@@ -1,11 +1,11 @@
 import { Config, Effect, Layer } from 'effect';
 import { SqlClient } from 'effect/sql';
-import { Mailer } from '../../application/Mailer';
 import {
   contributionBody,
   contributionSubject,
   noticeAdminUrl,
-} from '../../domain/ContributionEmail';
+} from '@dismoi/domain/ContributionEmail';
+import { Mailer } from '../../application/Mailer';
 import {
   UnknownContributor,
   InvalidContribution,

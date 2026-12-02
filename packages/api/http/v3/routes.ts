@@ -5,9 +5,9 @@ import {
   HttpServerRequest,
   HttpServerResponse,
 } from 'effect/http';
+import { isRatingType } from '@dismoi/domain/rating';
 import { V3Writes } from '../../application/V3Writes';
 import { V3Reads } from '../../application/V3Reads';
-import { isRatingType } from '../../domain/RatingType';
 import { CORS_HEADERS, PREFLIGHT_HEADERS } from './cors';
 import { encodePhpJson } from './phpJson';
 import {

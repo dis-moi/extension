@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseUploadPath } from '../../domain/UploadedImage';
+import { parseUploadPath } from '@dismoi/domain/UploadedImage';
 import { UPLOAD_PREFIXES, avatar, uploadPath, uploadUrl } from './media';
 
 describe('addresses of the V3 images', () => {

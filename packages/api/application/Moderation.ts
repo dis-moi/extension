@@ -1,6 +1,6 @@
 import { Context, type Effect, Schema } from 'effect';
-import type { ContributorImageField } from '../domain/UploadedImage';
-import type { Visibility } from '../domain/NoticeVisibility';
+import type { ContributorImageField } from '@dismoi/domain/UploadedImage';
+import type { Visibility } from '@dismoi/domain/NoticeVisibility';
 import { InvalidFields } from './InvalidFields';
 
 // Called by the Next server actions, without going through HTTP: an HTTP

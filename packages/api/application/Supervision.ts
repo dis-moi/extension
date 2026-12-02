@@ -1,5 +1,5 @@
 import { Context, type Effect } from 'effect';
-import type { Visibility } from '../domain/NoticeVisibility';
+import type { Visibility } from '@dismoi/domain/NoticeVisibility';
 import type { RatingTotals } from './Activity';
 import type { WallClockTime } from './ReadModels';
 

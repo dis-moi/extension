@@ -1,8 +1,8 @@
-import { isFilterName } from '@dismoi/api/domain/Thumbnail';
+import { isFilterName } from '@dismoi/domain/Thumbnail';
 import {
   parseUploadPath,
   thumbnailStoragePath,
-} from '@dismoi/api/domain/UploadedImage';
+} from '@dismoi/domain/UploadedImage';
 
 export const dynamic = 'force-dynamic';
 

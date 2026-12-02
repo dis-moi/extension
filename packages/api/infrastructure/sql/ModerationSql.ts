@@ -1,6 +1,12 @@
 import { Effect, Layer, Option } from 'effect';
 import { SqlClient } from 'effect/sql';
-import { InvalidFields } from '../../application/InvalidFields';
+import { contributorViolations } from '@dismoi/domain/ContributorSubmission';
+import {
+  type ContributorImageField,
+  storagePath,
+} from '@dismoi/domain/UploadedImage';
+import { noticeViolations } from '@dismoi/domain/NoticeSubmission';
+import type { Visibility } from '@dismoi/domain/NoticeVisibility';
 import {
   type SubmittedContext,
   ContributorMissing,
@@ -11,13 +17,7 @@ import {
   NoticePinned,
   type SubmittedNotice,
 } from '../../application/Moderation';
-import { contributorViolations } from '../../domain/ContributorSubmission';
-import {
-  type ContributorImageField,
-  storagePath,
-} from '../../domain/UploadedImage';
-import { noticeViolations } from '../../domain/NoticeSubmission';
-import type { Visibility } from '../../domain/NoticeVisibility';
+import { InvalidFields } from '../../application/InvalidFields';
 
 // Every action is a transaction: a notice and its contexts form a whole.
 // And notice.updated is set again on each write, like the preUpdate hook of

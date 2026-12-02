@@ -1,9 +1,9 @@
 import { createRequire } from 'node:module';
 import { afterAll, assert, beforeAll, describe, it } from '@effect/vitest';
 import { Effect, Layer } from 'effect';
+import type { ImageField } from '@dismoi/domain/UploadedImage';
+import type { FilterName } from '@dismoi/domain/Thumbnail';
 import { Images } from '../application/Images';
-import type { ImageField } from '../domain/UploadedImage';
-import type { FilterName } from '../domain/Thumbnail';
 import { diskLayer } from '../infrastructure/files/DiskFiles';
 import { ImagesSharpLive } from '../infrastructure/images/ImagesSharp';
 

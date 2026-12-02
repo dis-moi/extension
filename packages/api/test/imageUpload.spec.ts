@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { Effect, Exit, Layer } from 'effect';
+import type { ContributorImageField } from '@dismoi/domain/UploadedImage';
 import { Files, WriteFailed } from '../application/Files';
 import { Moderation } from '../application/Moderation';
 import { Randomness } from '../application/Randomness';
 import { uploadContributorImage } from '../application/UploadAnImage';
-import type { ContributorImageField } from '../domain/UploadedImage';
 
 const DRAW = new Uint8Array(32).fill(10);
 const DRAWN_NAME = 'a'.repeat(32);

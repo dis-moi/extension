@@ -1,3 +1,8 @@
+import {
+  renderMessage,
+  stripMessage,
+  UTM_MEDIUM,
+} from '@dismoi/domain/Message';
 import type {
   TargetingContext,
   RestrictedContext,
@@ -5,7 +10,6 @@ import type {
   Notice,
   PinnedNotice,
 } from '../../application/ReadModels';
-import { renderMessage, stripMessage, UTM_MEDIUM } from '../../domain/Message';
 import { formatDateTime } from './dateTime';
 import { avatar, uploadUrl } from './media';
 

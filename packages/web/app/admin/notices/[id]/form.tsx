@@ -6,8 +6,8 @@ import type {
   EditableContext,
   EditableNotice,
 } from '@dismoi/api/application/Supervision';
-import { VISIBILITIES } from '@dismoi/api/domain/NoticeVisibility';
-import { storagePath } from '@dismoi/api/domain/UploadedImage';
+import { VISIBILITIES } from '@dismoi/domain/NoticeVisibility';
+import { storagePath } from '@dismoi/domain/UploadedImage';
 import {
   SubmitButton,
   Confirmation,

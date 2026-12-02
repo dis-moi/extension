@@ -1,5 +1,6 @@
 import { Effect, Layer } from 'effect';
 import { SqlClient } from 'effect/sql';
+import { VISIBILITIES, type Visibility } from '@dismoi/domain/NoticeVisibility';
 import {
   type EditableContext,
   type NoticeFilters,
@@ -9,7 +10,6 @@ import {
   type PendingNotice,
   Supervision,
 } from '../../application/Supervision';
-import { VISIBILITIES, type Visibility } from '../../domain/NoticeVisibility';
 import { activeSubscribersBy } from './activeSubscribers';
 import { containing } from './likePattern';
 import { simpleArray } from './simpleArray';

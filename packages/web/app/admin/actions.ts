@@ -4,10 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { Effect } from 'effect';
 import { Moderation } from '@dismoi/api/application/Moderation';
-import {
-  VISIBILITIES,
-  type Visibility,
-} from '@dismoi/api/domain/NoticeVisibility';
+import { VISIBILITIES, type Visibility } from '@dismoi/domain/NoticeVisibility';
 import { run } from '../../lib/effect';
 import { closeSession, requireAccount } from './session';
 

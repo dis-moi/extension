@@ -10,7 +10,7 @@ import {
   randomName,
   storagePath,
   type ContributorImageField,
-} from '../domain/UploadedImage';
+} from '@dismoi/domain/UploadedImage';
 import { Files } from './Files';
 import { Moderation } from './Moderation';
 import { Randomness } from './Randomness';

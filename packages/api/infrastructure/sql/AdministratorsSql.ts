@@ -2,6 +2,11 @@ import bcrypt from 'bcryptjs';
 import { Effect, Layer } from 'effect';
 import { SqlClient } from 'effect/sql';
 import {
+  accountViolations,
+  canonical,
+  passwordViolations,
+} from '@dismoi/domain/AccountSubmission';
+import {
   type Administrator,
   Administrators,
   AccountMissing,
@@ -11,12 +16,7 @@ import {
   type SubmittedAccount,
 } from '../../application/Administrators';
 import { InvalidFields } from '../../application/InvalidFields';
-import {
-  accountViolations,
-  canonical,
-  passwordViolations,
-} from '../../domain/AccountSubmission';
-import { readStringArray, writeStringArray } from '../../domain/PhpSerialise';
+import { readStringArray, writeStringArray } from './PhpSerialise';
 
 // Nothing is migrated: the passwords stay the ones FOSUserBundle wrote,
 // bcrypt at cost 13 with the $2y$ prefix. Checked: bcryptjs accepts that

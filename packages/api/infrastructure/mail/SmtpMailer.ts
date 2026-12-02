@@ -1,7 +1,7 @@
 import { Config, Effect, Layer, Option, Redacted } from 'effect';
 import nodemailer from 'nodemailer';
 import { Mailer } from '../../application/Mailer';
-import { relayFromDsn, type SmtpRelay } from '../../domain/MailerDsn';
+import { relayFromDsn, type SmtpRelay } from './MailerDsn';
 
 export type { SmtpRelay };
 

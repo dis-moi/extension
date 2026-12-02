@@ -1,5 +1,11 @@
 import { Effect, Layer } from 'effect';
 import { SqlClient } from 'effect/sql';
+import {
+  completeExcludeUrlRegex,
+  fullUrlRegex,
+  type DomainName,
+} from '@dismoi/domain/UrlPattern';
+import type { Visibility } from '@dismoi/domain/NoticeVisibility';
 import { V3Reads, type AskedPage } from '../../application/V3Reads';
 import type {
   TargetingContext,
@@ -8,12 +14,6 @@ import type {
   Notice,
   PinnedNotice,
 } from '../../application/ReadModels';
-import {
-  completeExcludeUrlRegex,
-  fullUrlRegex,
-  type DomainName,
-} from '../../domain/UrlPattern';
-import type { Visibility } from '../../domain/NoticeVisibility';
 import { DatabaseLive } from './Database';
 import { ACTIVE_SUBSCRIPTION_DAYS } from './activeSubscribers';
 import { simpleArray } from './simpleArray';

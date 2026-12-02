@@ -1,6 +1,6 @@
 import { Context, type Effect } from 'effect';
-import type { FilterName } from '../domain/Thumbnail';
-import type { ImageField } from '../domain/UploadedImage';
+import type { FilterName } from '@dismoi/domain/Thumbnail';
+import type { ImageField } from '@dismoi/domain/UploadedImage';
 
 export interface ServedImage {
   readonly bytes: Uint8Array;
