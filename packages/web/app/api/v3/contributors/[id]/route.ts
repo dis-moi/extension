@@ -8,7 +8,7 @@ import { serialiseContributor } from '../../_http/serialize';
 export const dynamic = 'force-dynamic';
 
 interface Asked {
-  readonly params: { readonly id: string };
+  readonly params: Promise<{ readonly id: string }>;
 }
 
 export const GET = (request: Request, { params }: Asked): Promise<Response> =>
@@ -16,8 +16,9 @@ export const GET = (request: Request, { params }: Asked): Promise<Response> =>
     Effect.gen(function* () {
       const reads = yield* V3Reads;
       const origin = originOf(request);
+      const { id } = yield* Effect.promise(() => params);
 
-      const contributor = yield* reads.contributor(integer(params.id, 0));
+      const contributor = yield* reads.contributor(integer(id, 0));
       if (contributor === null) {
         return failure(request, 404, 'Contributor not found');
       }

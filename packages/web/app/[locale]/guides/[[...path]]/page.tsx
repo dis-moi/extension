@@ -17,9 +17,10 @@ const LIST: Metadata = {
 export const generateMetadata = async ({
   params,
 }: {
-  params: { path?: string[] };
+  params: Promise<{ path?: string[] }>;
 }): Promise<Metadata> => {
-  const contributor = await findContributorInPath(params.path);
+  const { path } = await params;
+  const contributor = await findContributorInPath(path);
 
   if (!contributor) {
     return LIST;
@@ -28,16 +29,18 @@ export const generateMetadata = async ({
   return {
     title: contributor.name,
     description: `The information published by ${contributor.name} on DisMoi.`,
-    alternates: { canonical: `/en/guides/${(params.path ?? []).join('/')}` },
+    alternates: { canonical: `/en/guides/${(path ?? []).join('/')}` },
   };
 };
 
 export default async function GuidesRoute({
   params,
 }: {
-  params: { locale: string; path?: string[] };
+  params: Promise<{ locale: string; path?: string[] }>;
 }) {
-  if (params.locale !== 'en') {
+  const { locale, path } = await params;
+
+  if (locale !== 'en') {
     notFound();
   }
 
@@ -46,7 +49,7 @@ export default async function GuidesRoute({
   return (
     <ProfilesView
       locale="en"
-      initialPath={['/en/guides', ...(params.path ?? [])].join('/')}
+      initialPath={['/en/guides', ...(path ?? [])].join('/')}
       contributors={contributors}
       categories={categories}
     />

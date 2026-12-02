@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import React, { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 
 // SUPPORTED_LOCALES of the API. Breton is not decorative: notices really
 // carry it.
@@ -89,7 +89,7 @@ export const RemoveButton = ({
   readonly label: string;
   readonly confirm: string;
 }) => {
-  const [state, act] = useFormState(action, null);
+  const [state, act] = useActionState(action, null);
 
   return (
     <form action={act} style={{ marginTop: 12 }}>

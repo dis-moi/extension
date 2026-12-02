@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 export default async function SubscriptionsRoute({
   params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
-  if (params.locale !== 'en') {
+  if ((await params).locale !== 'en') {
     notFound();
   }
 

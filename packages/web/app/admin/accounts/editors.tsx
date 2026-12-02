@@ -1,7 +1,6 @@
 'use client';
 
-import React from 'react';
-import { useFormState } from 'react-dom';
+import React, { useActionState } from 'react';
 import type { AccountRow } from '@dismoi/web/server/application/Administrators';
 import { ROLES } from '@dismoi/domain/AccountSubmission';
 import { Confirmation, Rejection, SubmitButton } from '../fields';
@@ -42,7 +41,7 @@ const Identity = ({
   readonly account: AccountRow | null;
   readonly withPassword: boolean;
 }) => {
-  const [state, act] = useFormState(
+  const [state, act] = useActionState(
     account === null ? createAccount : saveAccount,
     null,
   );
@@ -158,7 +157,7 @@ const Identity = ({
 };
 
 const Password = ({ account }: { readonly account: AccountRow }) => {
-  const [state, act] = useFormState(setPassword, null);
+  const [state, act] = useActionState(setPassword, null);
 
   return (
     <form action={act} style={{ marginTop: 18 }}>

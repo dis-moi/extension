@@ -9,10 +9,10 @@ export const dynamic = 'force-dynamic';
 
 export const GET = async (
   _request: Request,
-  { params }: { params: { filter: string; path?: string[] } },
+  { params }: { params: Promise<{ filter: string; path?: string[] }> },
 ): Promise<Response> => {
-  const asked = parseUploadPath(params.path ?? []);
-  const filter = params.filter;
+  const { filter, path } = await params;
+  const asked = parseUploadPath(path ?? []);
 
   if (asked === null || !isFilterName(filter)) {
     return new Response('Image not found', { status: 404 });

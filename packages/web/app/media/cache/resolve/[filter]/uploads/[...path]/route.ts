@@ -24,12 +24,12 @@ export const dynamic = 'force-dynamic';
  * carries the address the server listens on — the redirect would send the
  * client to an internal name.
  */
-export const GET = (
+export const GET = async (
   _request: Request,
-  { params }: { params: { filter: string; path?: string[] } },
-): Response => {
-  const asked = parseUploadPath(params.path ?? []);
-  const filter = params.filter;
+  { params }: { params: Promise<{ filter: string; path?: string[] }> },
+): Promise<Response> => {
+  const { filter, path } = await params;
+  const asked = parseUploadPath(path ?? []);
 
   if (asked === null || !isFilterName(filter)) {
     return new Response('Image not found', { status: 404 });

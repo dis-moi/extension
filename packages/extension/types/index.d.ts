@@ -18,6 +18,6 @@ interface AppEnv extends NodeJS.ProcessEnv {
 // @see https://en.wikipedia.org/wiki/Three-valued_logic
 export type trilean = boolean | undefined;
 
-export type As = keyof JSX.IntrinsicElements | React.ComponentType<any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+export type As = keyof React.JSX.IntrinsicElements | React.ComponentType<any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
 export type Brand<T, B> = T & { __brand: B };

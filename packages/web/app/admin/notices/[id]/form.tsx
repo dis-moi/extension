@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useFormState } from 'react-dom';
+import React, { useActionState, useState } from 'react';
 import type {
   EditableContext,
   EditableNotice,
@@ -61,7 +60,7 @@ export const NoticeForm = ({
   const saved = notice;
   const draft: NoticeDraft = notice ?? BLANK;
 
-  const [state, act] = useFormState(
+  const [state, act] = useActionState(
     saved === null ? createNotice : saveNotice,
     null,
   );

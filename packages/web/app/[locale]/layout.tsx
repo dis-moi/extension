@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import AudienceMeasurement from '../../components/AudienceMeasurement';
 import { ContentLocale } from '../../lib/content';
+import { rememberLocale } from '../../lib/renderedLocale';
 import Providers from './Providers';
 import SiteChrome from './SiteChrome';
 
@@ -18,12 +19,13 @@ const descriptions: Record<ContentLocale, string> = {
 
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
 
-export const generateMetadata = ({
+export const generateMetadata = async ({
   params,
 }: {
-  params: { locale: string };
-}): Metadata => {
-  const locale = isSupported(params.locale) ? params.locale : 'fr';
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> => {
+  const asked = (await params).locale;
+  const locale = isSupported(asked) ? asked : 'fr';
 
   return {
     // The template holds for every route of the locale: each page only has
@@ -45,18 +47,20 @@ export const generateMetadata = ({
  *
  * @see https://nextjs.org/docs/app/guides/internationalization
  */
-export default function LocaleLayout({
+export default async function LocaleLayout({
   children,
   params,
 }: {
   children: ReactNode;
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
-  if (!isSupported(params.locale)) {
+  const { locale } = await params;
+
+  if (!isSupported(locale)) {
     notFound();
   }
 
-  const locale = params.locale as ContentLocale;
+  rememberLocale(locale);
 
   return (
     <html lang={locale}>

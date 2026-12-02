@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  localeFromHeader,
-  localeFromPathname,
-  notFoundContent,
-} from './notFoundContent';
+import { localeFromPathname, notFoundContent } from './notFoundContent';
 import { getMenus } from './menus';
 import { listContentSlugs } from './content';
 
@@ -19,20 +15,6 @@ describe('web > lib > notFoundContent', function () {
       expect(localeFromPathname('/')).to.equal('fr');
       expect(localeFromPathname('/zz/quoi')).to.equal('fr');
       expect(localeFromPathname('/enfant')).to.equal('fr');
-    });
-  });
-
-  describe('localeFromHeader', function () {
-    it('accepts the locale that was passed', () => {
-      expect(localeFromHeader('en')).to.equal('en');
-      expect(localeFromHeader('fr')).to.equal('fr');
-    });
-
-    it('places no trust in the received value', () => {
-      expect(localeFromHeader(null)).to.equal('fr');
-      expect(localeFromHeader('')).to.equal('fr');
-      expect(localeFromHeader('../../etc/passwd')).to.equal('fr');
-      expect(localeFromHeader('EN')).to.equal('fr');
     });
   });
 

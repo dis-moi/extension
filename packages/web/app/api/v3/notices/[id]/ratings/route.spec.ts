@@ -8,7 +8,9 @@ vi.mock('@dismoi/web/lib/effect', () => import('../../../_http/fakeRuntime'));
 beforeEach(forget);
 
 const rate = (body: unknown): Promise<Response> =>
-  POST(post('/api/v3/notices/12/ratings', body), { params: { id: '12' } });
+  POST(post('/api/v3/notices/12/ratings', body), {
+    params: Promise.resolve({ id: '12' }),
+  });
 
 const rating = (ratingType: unknown) => ({
   ratingType,

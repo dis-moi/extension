@@ -49,11 +49,12 @@ const SORT_OPTIONS: ReadonlyArray<{
 ];
 
 const NoticesPage = async ({
-  searchParams,
+  searchParams: asked,
 }: {
-  readonly searchParams: Parameters;
+  readonly searchParams: Promise<Parameters>;
 }) => {
   const account = await requireAccount();
+  const searchParams = await asked;
 
   const requestedTab = parameter(searchParams, 'tab');
   const tab: Tab = isTab(requestedTab) ? requestedTab : 'to-review';

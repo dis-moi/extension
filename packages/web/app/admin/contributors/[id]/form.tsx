@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useFormState } from 'react-dom';
+import React, { useActionState, useState } from 'react';
 import type { EditableContributor } from '@dismoi/web/server/application/Supervision';
 import { thumbnailStoragePath } from '@dismoi/domain/UploadedImage';
 import {
@@ -92,7 +91,7 @@ export const ContributorForm = ({
   const saved = contributor;
   const draft: ContributorDraft = contributor ?? BLANK;
 
-  const [state, act] = useFormState(
+  const [state, act] = useActionState(
     saved === null ? createContributor : saveContributor,
     null,
   );

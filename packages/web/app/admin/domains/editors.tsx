@@ -1,7 +1,6 @@
 'use client';
 
-import React from 'react';
-import { useFormState } from 'react-dom';
+import React, { useActionState } from 'react';
 import type {
   DomainEntry,
   DomainsSetEntry,
@@ -63,7 +62,7 @@ const SetFields = ({
   readonly set: DomainsSetEntry | null;
   readonly action: Action;
 }) => {
-  const [state, act] = useFormState(action, null);
+  const [state, act] = useActionState(action, null);
   const key = set === null ? 'new' : String(set.id);
 
   return (
@@ -194,7 +193,7 @@ const DomainFields = ({
   readonly domain: DomainEntry | null;
   readonly action: Action;
 }) => {
-  const [state, act] = useFormState(action, null);
+  const [state, act] = useActionState(action, null);
   const key = domain === null ? 'new' : String(domain.id);
 
   return (

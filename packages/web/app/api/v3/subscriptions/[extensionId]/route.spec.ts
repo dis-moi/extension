@@ -8,7 +8,7 @@ beforeEach(forget);
 
 const refresh = (body?: unknown): Promise<Response> =>
   POST(post('/api/v3/subscriptions/A1', body), {
-    params: { extensionId: 'A1' },
+    params: Promise.resolve({ extensionId: 'A1' }),
   });
 
 describe('the identifiers a subscription refresh carries', () => {

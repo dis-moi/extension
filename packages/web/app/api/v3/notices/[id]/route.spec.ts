@@ -4,7 +4,7 @@ import { GET } from './route';
 
 vi.mock('@dismoi/web/lib/effect', () => import('../../_http/fakeRuntime'));
 
-const unknown = { params: { id: '999' } };
+const unknown = { params: Promise.resolve({ id: '999' }) };
 
 describe('a notice that does not exist', () => {
   it('answers 404 in plain text to a caller that sent no JSON', async () => {

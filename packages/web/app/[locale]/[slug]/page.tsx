@@ -24,12 +24,13 @@ export const generateStaticParams = ({
  * Each page finally carries its own title and its own description. The site
  * had a single one, hard-coded and in French, for its thirty-four routes.
  */
-export const generateMetadata = ({
+export const generateMetadata = async ({
   params,
 }: {
-  params: ContentRouteParams;
-}): Metadata => {
-  const page = readContentPage(params.locale, params.slug);
+  params: Promise<ContentRouteParams>;
+}): Promise<Metadata> => {
+  const { locale, slug } = await params;
+  const page = readContentPage(locale, slug);
 
   if (!page) {
     return {};
@@ -38,22 +39,23 @@ export const generateMetadata = ({
   return {
     title: page.title,
     description: page.description,
-    alternates: { canonical: `/${params.locale}/${params.slug}` },
+    alternates: { canonical: `/${locale}/${slug}` },
     openGraph: {
       title: page.title,
       description: page.description,
-      locale: params.locale,
+      locale,
       type: 'article',
     },
   };
 };
 
-export default function ContentRoute({
+export default async function ContentRoute({
   params,
 }: {
-  params: ContentRouteParams;
+  params: Promise<ContentRouteParams>;
 }) {
-  const page = readContentPage(params.locale, params.slug);
+  const { locale, slug } = await params;
+  const page = readContentPage(locale, slug);
 
   if (!page) {
     notFound();

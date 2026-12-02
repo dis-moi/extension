@@ -1,11 +1,8 @@
 'use client';
 
-import React from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import React, { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { signIn } from './actions';
-
-// useFormState and useFormStatus come from react-dom: the repository is on
-// React 18, where useActionState does not exist yet.
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
@@ -23,7 +20,7 @@ const SubmitButton = () => {
 };
 
 export const SignInForm = () => {
-  const [state, act] = useFormState(signIn, null);
+  const [state, act] = useActionState(signIn, null);
 
   return (
     <form action={act}>

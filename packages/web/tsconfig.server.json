@@ -9,7 +9,7 @@
     "server/**/*.ts",
     "app/api/**/*.ts",
     "lib/effect.ts",
-    "middleware.ts"
+    "proxy.ts"
   ],
   "exclude": ["node_modules", ".next", "server/test/fixtures/**"]
 }

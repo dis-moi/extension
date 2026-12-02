@@ -8,13 +8,14 @@ import { failure, noContent } from '../../../_http/respond';
 export const dynamic = 'force-dynamic';
 
 interface Asked {
-  readonly params: { readonly id: string };
+  readonly params: Promise<{ readonly id: string }>;
 }
 
 export const POST = (request: Request, { params }: Asked): Promise<Response> =>
   run(
     Effect.gen(function* () {
       const writes = yield* V3Writes;
+      const { id } = yield* Effect.promise(() => params);
       const body = record(yield* Effect.promise(() => jsonOf(request)));
 
       const context = record(body['context']);
@@ -36,7 +37,7 @@ export const POST = (request: Request, { params }: Asked): Promise<Response> =>
 
       return yield* writes
         .rate({
-          noticeId: integer(params.id, 0),
+          noticeId: integer(id, 0),
           ratingType,
           url: text(context['url'], ''),
           // The PHP backend replaces absences with an empty string, and the

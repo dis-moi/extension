@@ -19,16 +19,16 @@ export const dynamic = 'force-dynamic';
 export const generateMetadata = async ({
   params,
 }: {
-  readonly params: { readonly id: string };
-}) => ({ title: `Notice #${params.id} — Admin DisMoi` });
+  readonly params: Promise<{ readonly id: string }>;
+}) => ({ title: `Notice #${(await params).id} — Admin DisMoi` });
 
 const NoticePage = async ({
   params,
 }: {
-  readonly params: { readonly id: string };
+  readonly params: Promise<{ readonly id: string }>;
 }) => {
   const account = await requireAccount();
-  const id = Number(params.id);
+  const id = Number((await params).id);
 
   if (!Number.isInteger(id)) notFound();
 

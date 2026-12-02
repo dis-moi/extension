@@ -17,9 +17,10 @@ const LIST: Metadata = {
 export const generateMetadata = async ({
   params,
 }: {
-  params: { path?: string[] };
+  params: Promise<{ path?: string[] }>;
 }): Promise<Metadata> => {
-  const contributor = await findContributorInPath(params.path);
+  const { path } = await params;
+  const contributor = await findContributorInPath(path);
 
   if (!contributor) {
     return LIST;
@@ -29,7 +30,7 @@ export const generateMetadata = async ({
     title: contributor.name,
     description: `Les informations publiées par ${contributor.name} sur DisMoi.`,
     alternates: {
-      canonical: `/fr/profils/${(params.path ?? []).join('/')}`,
+      canonical: `/fr/profils/${(path ?? []).join('/')}`,
     },
   };
 };
@@ -37,11 +38,13 @@ export const generateMetadata = async ({
 export default async function ProfilesRoute({
   params,
 }: {
-  params: { locale: string; path?: string[] };
+  params: Promise<{ locale: string; path?: string[] }>;
 }) {
+  const { locale, path } = await params;
+
   // The profiles path exists in French only; its English counterpart is
   // `/en/guides`.
-  if (params.locale !== 'fr') {
+  if (locale !== 'fr') {
     notFound();
   }
 
@@ -50,7 +53,7 @@ export default async function ProfilesRoute({
   return (
     <ProfilesView
       locale="fr"
-      initialPath={['/fr/profils', ...(params.path ?? [])].join('/')}
+      initialPath={['/fr/profils', ...(path ?? [])].join('/')}
       contributors={contributors}
       categories={categories}
     />

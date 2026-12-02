@@ -112,24 +112,12 @@ const nextConfig = {
     serverActions: {
       bodySizeLimit: '6mb',
     },
-
-    // 14.2 only looks for `instrumentation.ts` when this is on
-    // (`instrumentationHookEnabled` in next/dist/build/index.js). Without
-    // it the hook is never registered, `Sentry.init` never runs on the
-    // server, and nothing says so. The flag is gone on 15, where the hook
-    // is stable.
-    instrumentationHook: true,
   },
 
   typescript: {
     // The shared code has pre-existing type errors
     // that need to be fixed incrementally. Build should not be blocked.
     ignoreBuildErrors: true,
-  },
-  eslint: {
-    // ESLint config is at the monorepo root level (v5), not compatible
-    // with Next.js which requires v7+. Linting is done via yarn lint.
-    ignoreDuringBuilds: true,
   },
 
   async redirects() {
@@ -152,7 +140,6 @@ const nextConfig = {
     path.resolve(packagesRoot, 'ui'),
     path.resolve(packagesRoot, 'i18n'),
     path.resolve(packagesRoot, 'extension'),
-    path.resolve(packagesRoot, 'api'),
   ],
 
   // Disable Next.js built-in image optimization so that imported images
@@ -204,7 +191,7 @@ const nextConfig = {
 /**
  * `withSentryConfig` keeps the `webpack()` function above and adds its own
  * work around it: the loaders that instrument the server functions, the
- * middleware and the components of the `app` directory at build time, and
+ * proxy and the components of the `app` directory at build time, and
  * the upload of the source maps.
  *
  * `org` and `project` are named here rather than left to the environment on

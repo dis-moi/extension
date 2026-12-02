@@ -35,11 +35,12 @@ const cachedList = unstable_cache(
 );
 
 const ContributorsPage = async ({
-  searchParams,
+  searchParams: asked,
 }: {
-  readonly searchParams: Parameters;
+  readonly searchParams: Promise<Parameters>;
 }) => {
   const account = await requireAccount();
+  const searchParams = await asked;
 
   const search = textParameter(searchParams, 'q').trim().toLowerCase();
   const categoryFilter = textParameter(searchParams, 'category');

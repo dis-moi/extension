@@ -1,11 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
-import {
-  LOCALE_HEADER,
-  localeFromHeader,
-  notFoundContent,
-} from '../../lib/notFoundContent';
+import { notFoundContent } from '../../lib/notFoundContent';
+import { renderedLocale } from '../../lib/renderedLocale';
 import ContentView from './ContentView';
 
 export const metadata: Metadata = {
@@ -19,15 +15,9 @@ export const metadata: Metadata = {
 /**
  * Rendered inside the layout of the locale: the page keeps its header, its
  * footer and the `lang` attribute of the document.
- *
- * It stays a server component, so that its text appears in the HTML served.
- * The locale reaches it through the header the middleware sets, for want of
- * receiving the route parameters.
  */
 export default function NotFound() {
-  const { intro, links, title } = notFoundContent(
-    localeFromHeader(headers().get(LOCALE_HEADER)),
-  );
+  const { intro, links, title } = notFoundContent(renderedLocale());
 
   return (
     <article>

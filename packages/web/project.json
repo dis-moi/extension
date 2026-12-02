@@ -5,13 +5,13 @@
   "tags": ["scope:web"],
   "targets": {
     "dev": {
-      "command": "next dev -p 3105",
+      "command": "next dev --webpack -p 3105",
       "options": {
         "cwd": "packages/web"
       }
     },
     "build": {
-      "command": "next build && node scripts/prepare-standalone.mjs",
+      "command": "next build --webpack && node scripts/prepare-standalone.mjs",
       "options": {
         "cwd": "packages/web"
       }

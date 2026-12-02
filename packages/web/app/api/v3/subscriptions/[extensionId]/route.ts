@@ -7,7 +7,7 @@ import { failure, noContent } from '../../_http/respond';
 export const dynamic = 'force-dynamic';
 
 interface Asked {
-  readonly params: { readonly extensionId: string };
+  readonly params: Promise<{ readonly extensionId: string }>;
 }
 
 // `$contributorRepository->find($id)`, which accepts a number as well as a
@@ -63,6 +63,7 @@ export const POST = (request: Request, { params }: Asked): Promise<Response> =>
   run(
     Effect.gen(function* () {
       const writes = yield* V3Writes;
+      const { extensionId } = yield* Effect.promise(() => params);
       const asked = askedSubscriptions(
         yield* Effect.promise(() => jsonOf(request)),
       );
@@ -70,7 +71,7 @@ export const POST = (request: Request, { params }: Asked): Promise<Response> =>
       if ('refused' in asked) return failure(request, 422, asked.refused);
 
       return yield* writes
-        .refreshSubscriptions(params.extensionId, asked.identifiers)
+        .refreshSubscriptions(extensionId, asked.identifiers)
         .pipe(
           Effect.as(noContent()),
           Effect.catchTag('UnknownContributor', (unknown) =>

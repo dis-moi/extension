@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
+import { type ReactElement, useEffect } from 'react';
 import { Location } from 'history';
 
 interface ScrollToTopProps {
-  children?: JSX.Element;
+  children?: ReactElement;
   location: Location;
 }
 

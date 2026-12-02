@@ -86,10 +86,10 @@ const cachedVolumesAndRanking = unstable_cache(
 const ActivityPage = async ({
   searchParams,
 }: {
-  readonly searchParams: Parameters;
+  readonly searchParams: Promise<Parameters>;
 }) => {
   const account = await requireAccount();
-  const days = requestedWindow(searchParams);
+  const days = requestedWindow(await searchParams);
 
   const [
     { counts, totals, queue },

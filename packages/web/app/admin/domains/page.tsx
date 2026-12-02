@@ -18,11 +18,12 @@ export const dynamic = 'force-dynamic';
 const SHOWN = 100;
 
 const DomainsPage = async ({
-  searchParams,
+  searchParams: asked,
 }: {
-  readonly searchParams: Parameters;
+  readonly searchParams: Promise<Parameters>;
 }) => {
   const account = await requireRole('ROLE_ADMIN');
+  const searchParams = await asked;
 
   const search = textParameter(searchParams, 'q');
   const term = search.trim().toLowerCase();

@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useFormState } from 'react-dom';
+import React, { useActionState, useState } from 'react';
 import type { RestrictedContextEntry } from '@dismoi/web/server/application/Catalogue';
 import { Confirmation, Rejection, RemoveButton, SubmitButton } from '../fields';
 import { deleteRestrictedContext, saveRestrictedContext } from './actions';
@@ -60,7 +59,7 @@ const Fields = ({
 }: {
   readonly entry: RestrictedContextEntry | null;
 }) => {
-  const [state, act] = useFormState(saveRestrictedContext, null);
+  const [state, act] = useActionState(saveRestrictedContext, null);
   const [pattern, setPattern] = useState(entry?.urlRegex ?? '');
   const key = entry === null ? 'new' : String(entry.id);
 
