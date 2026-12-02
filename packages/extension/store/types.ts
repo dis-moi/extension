@@ -8,7 +8,7 @@ export interface StandardAction extends Action {
 }
 
 export interface MetaWithReceiver {
-  receiver?: MessageSender;
+  receiver?: MessageSender | undefined;
 }
 
 export interface ReceiverAction extends StandardAction {
@@ -16,7 +16,7 @@ export interface ReceiverAction extends StandardAction {
 }
 
 export interface MetaWithSender {
-  sender?: MessageSender;
+  sender?: MessageSender | undefined;
 }
 
 export interface SenderAction extends StandardAction {

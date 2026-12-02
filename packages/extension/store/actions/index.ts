@@ -85,7 +85,7 @@ export * from './webext';
 export * from './serviceMessage.actions';
 
 export interface BaseAction extends StandardAction {
-  meta?: ActionMeta;
+  meta?: ActionMeta | undefined;
 }
 
 export interface TimestampedAction extends BaseAction {

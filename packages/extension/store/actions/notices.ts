@@ -44,10 +44,10 @@ export interface NoticesFetchedAction extends BaseAction {
   type: typeof NOTICES_FETCHED;
   payload: Notice[];
   meta: ActionMeta & {
-    offset?: number;
-    offsetIndex?: ContributorId;
-    contributorId?: ContributorId;
-    fetchedAll?: boolean;
+    offset?: number | undefined;
+    offsetIndex?: ContributorId | undefined;
+    contributorId?: ContributorId | undefined;
+    fetchedAll?: boolean | undefined;
   };
 }
 
@@ -199,7 +199,6 @@ export const MARK_NOTICE_READ = 'MARK_NOTICE_READ';
 export interface MarkNoticeReadAction extends BaseAction {
   type: typeof MARK_NOTICE_READ;
   payload: number;
-  meta?: ActionMeta;
 }
 
 export const markNoticeRead = (

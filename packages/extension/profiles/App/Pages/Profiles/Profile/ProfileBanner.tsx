@@ -29,7 +29,7 @@ const ProfileBannerContainer = styled.div`
 `;
 
 interface ProfileBannerProps {
-  contributor?: StatefulContributor;
+  contributor?: StatefulContributor | undefined;
 }
 
 const ProfileBanner = ({ contributor }: ProfileBannerProps) => {

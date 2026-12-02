@@ -7,10 +7,10 @@ import { StatefulContributor } from '@dismoi/domain/contributor';
 import FeaturedNotice from './FeaturedNotice';
 
 export interface FeaturedNoticesProps {
-  loading?: boolean;
+  loading?: boolean | undefined;
   notices: Notice[];
   seeNoticeInContext: (notice: Notice) => () => void;
-  contributor?: StatefulContributor;
+  contributor?: StatefulContributor | undefined;
   className?: string;
 }
 

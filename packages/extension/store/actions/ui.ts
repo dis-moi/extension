@@ -28,7 +28,7 @@ export const open = (from: OpenFrom, tab?: Tab): OpenAction => ({
 export const OPENED = 'OPENED';
 export interface OpenedAction extends TimestampedAction {
   type: typeof OPENED;
-  payload?: OpenFrom;
+  payload?: OpenFrom | undefined;
 }
 export const opened = (
   from?: OpenFrom,

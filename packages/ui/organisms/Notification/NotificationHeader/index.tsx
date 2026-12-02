@@ -9,9 +9,9 @@ import CloseButton from './CloseButton';
 import Title from './Title';
 
 interface OwnProps {
-  title?: string;
-  goBack?: () => void;
-  close?: () => void;
+  title?: string | undefined;
+  goBack?: (() => void) | undefined;
+  close?: (() => void) | undefined;
 }
 type Props = OwnProps & RouteComponentProps;
 

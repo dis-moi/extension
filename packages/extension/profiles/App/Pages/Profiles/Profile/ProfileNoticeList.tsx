@@ -9,7 +9,7 @@ import ProfileNoticeListItem from './ProfileNoticeListItem';
 const ProfileNoticeList = styled.section``;
 
 export interface ProfileNoticeListProps {
-  loading?: boolean;
+  loading?: boolean | undefined;
   notices: Notice[];
   seeNoticeInContext: (notice: Notice) => () => void;
   fetchMoreNotices: () => void;

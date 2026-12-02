@@ -6,7 +6,7 @@ import Tab from '@dismoi/ui/atoms/Tab/Tab';
 import { Sidebar, TwoColumns } from '@dismoi/ui/atoms';
 
 interface ProfileTabsProps {
-  connected?: boolean;
+  connected?: boolean | undefined;
 }
 
 const ProfileTabsContainer = styled(Tabs)`

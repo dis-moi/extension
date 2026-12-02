@@ -37,10 +37,10 @@ const ContributorBorderButton = styled(BorderButton)`
 `;
 
 interface Props {
-  subscribed?: boolean;
+  subscribed?: boolean | undefined;
   onSubscribe: () => void;
   onUnsubscribe: () => void;
-  loading?: boolean;
+  loading?: boolean | undefined;
 }
 
 const ContributorButton = ({

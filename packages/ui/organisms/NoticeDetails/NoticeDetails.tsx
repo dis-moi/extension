@@ -88,8 +88,8 @@ export interface NoticeDetailsMethodsProps {
   dislike: (id: number) => void;
   confirmDislike: (id: number) => void;
   undislike: (id: number) => void;
-  view?: (id: number) => void;
-  outboundLinkClicked?: (id: number, clickedUrl: string) => void;
+  view?: ((id: number) => void) | undefined;
+  outboundLinkClicked?: ((id: number, clickedUrl: string) => void) | undefined;
   goBack: () => void;
   onContributorClick: (contributor: Contributor) => void;
 }

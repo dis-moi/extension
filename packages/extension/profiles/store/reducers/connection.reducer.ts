@@ -7,7 +7,7 @@ import {
 
 export type ConnectionState = {
   connecting: number;
-  connected?: boolean;
+  connected?: boolean | undefined;
   lastConnected: number | null;
 };
 

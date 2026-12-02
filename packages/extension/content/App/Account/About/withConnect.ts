@@ -5,7 +5,7 @@ import { ContentState } from 'app/content/store/reducers';
 const version = process.env.APP_VERSION ?? 'unknown';
 
 export interface AboutConnectedProps {
-  installationDate?: Date;
+  installationDate?: Date | undefined;
   extensionVersion: string;
 }
 

@@ -76,7 +76,7 @@ export interface SetupAction extends BaseAction {
   payload: {
     subscriptions: ContributorId[];
     showExamples: boolean;
-    redirectURl?: string;
+    redirectURl?: string | undefined;
   };
 }
 

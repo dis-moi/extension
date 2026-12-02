@@ -9,7 +9,7 @@ const inCategory =
     categories.some((contributorCategory) => contributorCategory === category);
 
 interface Criteria {
-  category?: string;
+  category?: string | undefined;
   search: string;
 }
 
