@@ -210,8 +210,15 @@ yarn start   # next start dans packages/web — écoute $PORT sur 0.0.0.0
 ```
 
 `yarn start` ne passe pas par nx : nx garde en mémoire son démon et ses
-workers à côté du serveur (environ 450 Mo mesurés), ce qui saturait
-l'instance de production.
+workers à côté du serveur (environ 450 Mo mesurés).
+
+Le tas de Node est plafonné à 256 Mo dans le script `start`. Clever
+l'autorise jusqu'aux trois quarts de l'instance, et Node ne nettoie pas tant
+qu'il en est loin : le serveur occupait 556 Mo en production pour un tas
+utile d'environ 100 Mo, et saturait l'instance XS. Plafonné, il reste sous
+400 Mo, y compris avec 20 requêtes simultanées sur la plus grosse réponse
+de l'API. Le plafond est dans le script et non dans `NODE_OPTIONS` côté
+Clever, où il s'appliquerait aussi à la compilation.
 
 ### Clever Cloud
 
