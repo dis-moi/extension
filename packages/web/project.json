@@ -11,13 +11,13 @@
       }
     },
     "build": {
-      "command": "next build --webpack && node scripts/prepare-standalone.mjs",
+      "command": "next build --webpack",
       "options": {
         "cwd": "packages/web"
       }
     },
     "start": {
-      "command": "node .next/standalone/packages/web/server.js",
+      "command": "next start",
       "options": {
         "cwd": "packages/web"
       }

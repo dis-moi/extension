@@ -103,7 +103,6 @@ legacyRedirects.push({
 const nextConfig = {
   env,
   reactStrictMode: true,
-  output: 'standalone',
 
   experimental: {
     // The default of Next is 1 MB, below the images the administration

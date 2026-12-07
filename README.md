@@ -202,12 +202,16 @@ yarn release:simulation
 ## Déploiement du site
 
 Le site et la page des profils sont une seule application Next.js
-(`packages/web`), servie par la sortie `standalone` de Next.
+(`packages/web`), servie par `next start`.
 
 ```bash
-yarn build   # nx run web:build — compile et complète le dossier standalone
-yarn start   # nx run web:start — sert le site, écoute $PORT, écoute 0.0.0.0
+yarn build   # nx run web:build — next build
+yarn start   # next start dans packages/web — écoute $PORT sur 0.0.0.0
 ```
+
+`yarn start` ne passe pas par nx : nx garde en mémoire son démon et ses
+workers à côté du serveur (environ 450 Mo mesurés), ce qui saturait
+l'instance de production.
 
 ### Clever Cloud
 
