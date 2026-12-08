@@ -15,7 +15,7 @@
     "build:extension": "nx run extension:build",
     "build:web": "nx run web:build",
     "build": "nx run web:build",
-    "start": "cd packages/web && NODE_OPTIONS=--max-old-space-size=256 next start",
+    "start": "cd packages/web && next start",
     "build:chromium": "nx run extension:build",
     "build:firefox": "nx run extension:build:firefox",
     "build:staging": "nx run extension:build:staging",
