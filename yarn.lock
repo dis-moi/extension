@@ -13709,6 +13709,7 @@ __metadata:
     reselect: "npm:^4.0.0"
     selenium-webdriver: "npm:^2.52.0"
     semver: "npm:^6.3.0"
+    server-only: "npm:^0.0.1"
     sharp: "npm:0.35.5"
     shelljs: "npm:^0.8.4"
     sinon: "npm:^10.0.0"
@@ -28423,6 +28424,13 @@ __metadata:
     parseurl: "npm:~1.3.3"
     send: "npm:~0.19.1"
   checksum: 10/149d6718dd9e53166784d0a65535e21a7c01249d9c51f57224b786a7306354c6807e7811a9f6c143b45c863b1524721fca2f52b5c81a8b5194e3dde034a03b9c
+  languageName: node
+  linkType: hard
+
+"server-only@npm:^0.0.1":
+  version: 0.0.1
+  resolution: "server-only@npm:0.0.1"
+  checksum: 10/c432348956641ea3f460af8dc3765f3a1bdbcf7a1e0205b0756d868e6e6fe8934cdee6bff68401a1dd49ba4a831c75916517a877446d54b334f7de36fa273e53
   languageName: node
   linkType: hard
 

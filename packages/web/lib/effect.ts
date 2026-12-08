@@ -1,3 +1,4 @@
+import 'server-only';
 import { type Effect, Layer, ManagedRuntime } from 'effect';
 import { ApiLive } from '@dismoi/web/server/Live';
 import { reportDefect, SentryLogs } from './sentryEffect';

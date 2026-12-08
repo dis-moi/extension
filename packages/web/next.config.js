@@ -6,6 +6,7 @@ const { loadEnvConfig } = require('@next/env');
 // package re-exports it any more.
 const { withSentryConfig } = require('@sentry/nextjs/config');
 const injectedEnvVars = require('../../injected-env-vars.json');
+const { securityHeaders } = require('./lib/securityHeaders');
 
 const packagesRoot = path.resolve(__dirname, '..');
 const repoRoot = path.resolve(__dirname, '../..');
@@ -117,6 +118,19 @@ const nextConfig = {
     // The shared code has pre-existing type errors
     // that need to be fixed incrementally. Build should not be blocked.
     ignoreBuildErrors: true,
+  },
+
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: securityHeaders({
+          production: process.env.NODE_ENV === 'production',
+          backendOrigin: env.BACKEND_ORIGIN,
+          sentryDsn: env.WEB_SENTRY_DSN,
+        }),
+      },
+    ];
   },
 
   async redirects() {
