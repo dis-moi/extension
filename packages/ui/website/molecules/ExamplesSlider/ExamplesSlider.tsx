@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import Slider from 'react-slick';
-import styled from 'styled-components';
+import styled, { useTheme } from 'styled-components';
 import 'slick-carousel/slick/slick.css';
 import DisMoiScreenshotDesktop1 from 'assets/img/website/screenshots/dismoi-screenshot-le-même-en-local-desktop.jpg';
 import DisMoiScreenshotMobile1 from 'assets/img/website/screenshots/dismoi-screenshot-le-même-en-local-mobile.jpg';
@@ -11,6 +11,9 @@ import DisMoiScreenshotMobile3 from 'assets/img/website/screenshots/dismoi-scree
 import SectionTitle from '../../atoms/Titles/SectionTitle';
 import SmallTitle from '../../atoms/Titles/SmallTitle';
 import SectionArrow from '../../atoms/SectionArrow/SectionArrow';
+import ArtDirectedImage, {
+  Picture,
+} from '../../atoms/ArtDirectedImage/ArtDirectedImage';
 import { useTranslation } from 'react-i18next';
 
 const StyledSmallTitle = styled(SmallTitle)`
@@ -54,31 +57,33 @@ const ArrowNext = styled(StyledSectionArrow)`
 `;
 
 export interface Example {
-  srcMobile: string;
-  srcDesktop: string;
+  mobile: Picture;
+  desktop: Picture;
   alt: string;
   title: string;
   buttonText: string;
 }
 
+const DESKTOP_SIZE = { width: 2800, height: 1760 };
+
 export const examples: Example[] = [
   {
-    srcMobile: DisMoiScreenshotMobile1.substr(1),
-    srcDesktop: DisMoiScreenshotDesktop1.substr(1),
+    mobile: { src: DisMoiScreenshotMobile1, width: 1000, height: 1454 },
+    desktop: { src: DisMoiScreenshotDesktop1, ...DESKTOP_SIZE },
     alt: 'home.examples.example1.alt',
     title: 'home.examples.example1.title',
     buttonText: 'home.examples.example1.buttonText',
   },
   {
-    srcMobile: DisMoiScreenshotMobile2.substr(1),
-    srcDesktop: DisMoiScreenshotDesktop2.substr(1),
+    mobile: { src: DisMoiScreenshotMobile2, width: 1000, height: 1407 },
+    desktop: { src: DisMoiScreenshotDesktop2, ...DESKTOP_SIZE },
     alt: 'home.examples.example2.alt',
     title: 'home.examples.example2.title',
     buttonText: 'home.examples.example2.buttonText',
   },
   {
-    srcMobile: DisMoiScreenshotMobile3.substr(1),
-    srcDesktop: DisMoiScreenshotDesktop3.substr(1),
+    mobile: { src: DisMoiScreenshotMobile3, width: 1000, height: 1454 },
+    desktop: { src: DisMoiScreenshotDesktop3, ...DESKTOP_SIZE },
     alt: 'home.examples.example3.alt',
     title: 'home.examples.example3.title',
     buttonText: 'home.examples.example3.buttonText',
@@ -93,6 +98,7 @@ export interface ExamplesSliderProps {
 const ExamplesSlider = styled(
   ({ className, examples }: ExamplesSliderProps) => {
     const { t } = useTranslation('website');
+    const { tabletWidth } = useTheme();
     const [, setTabButtonIndex] = React.useState<number>(0);
     const [settings, setSettings] = React.useState({
       dots: false,
@@ -135,21 +141,24 @@ const ExamplesSlider = styled(
       <div className={className}>
         <StyledSmallTitle>{t('home.examples.forExample')}</StyledSmallTitle>
         <SliderWrapper>
-          <Slider ref={(slider) => (sliderRef.current = slider)} {...settings}>
+          <Slider
+            ref={(slider) => {
+              sliderRef.current = slider;
+            }}
+            {...settings}
+          >
             {examples &&
               examples.map<React.ReactNode>((example, index) => (
                 <div key={index}>
                   <SectionTitle>{t(example.title)}</SectionTitle>
-                  <img
-                    srcSet={
-                      example.srcMobile +
-                      ' 1000w, ' +
-                      example.srcDesktop +
-                      ' 2800w'
-                    }
-                    sizes="(max-width: 768px) 1000px, 2800px"
-                    src={example.srcDesktop}
+                  <ArtDirectedImage
                     alt={t(example.alt)}
+                    narrow={example.mobile}
+                    wide={example.desktop}
+                    wideFrom={tabletWidth}
+                    narrowSizes="(max-width: 632px) calc(100vw - 32px), 600px"
+                    wideSizes="800px"
+                    eager={index === 0}
                   />
                 </div>
               ))}
@@ -219,6 +228,7 @@ const ExamplesSlider = styled(
           display: initial;
           width: calc(100vw - 32px);
           max-width: 600px;
+          height: auto;
           @media (min-width: ${(props) => props.theme.tabletWidth}) {
             margin-top: 20px;
             width: auto;

@@ -1,23 +1,11 @@
 import React from 'react';
+import Image from 'next/image';
 import styled from 'styled-components';
-import cssUrl from '../../../utils/cssUrl';
 import Play from './Play';
 
-export interface ImageBackgroundProps {
-  className?: string;
-  $image: string;
-}
-
-const ImageBackground = styled.div<ImageBackgroundProps>`
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+const ImageBackground = styled(Image)`
+  object-fit: cover;
   transition: transform ${(props) => props.theme.website.animationFastDuration};
-  background-size: cover;
-  background-image: ${(props) => cssUrl(props.$image)};
 `;
 
 const ColorBackground = styled.div`
@@ -110,7 +98,12 @@ const VideoImage = ({
 }: VideoImageProps) => {
   return (
     <Wrapper className={className} onClick={() => handleClick && handleClick()}>
-      <ImageBackground $image={image} />
+      <ImageBackground
+        src={image}
+        alt=""
+        fill
+        sizes="(max-width: 600px) 100vw, 600px"
+      />
       <ColorBackground />
       <StyledPlay />
       <Text>{text}</Text>

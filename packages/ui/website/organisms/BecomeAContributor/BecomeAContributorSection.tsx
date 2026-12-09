@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import SectionTitle from '../../atoms/Titles/SectionTitle';
@@ -29,9 +30,12 @@ const BecomeAContributorSection = styled(
               </ul>
             </GridCol>
             <GridCol>
-              <img
-                src={PosterUneInformationDisMoi.substr(1)}
+              <Image
+                src={PosterUneInformationDisMoi}
                 alt={t('home.becomeContributor.imageAlt')}
+                width={1148}
+                height={1148}
+                sizes="(max-width: 604px) calc(100vw - 30px), 574px"
               />
             </GridCol>
             <GridCol>
@@ -66,6 +70,7 @@ const BecomeAContributorSection = styled(
       img {
         width: calc(100% - 30px);
         max-width: 574px;
+        height: auto;
       }
       ul {
         display: none;
