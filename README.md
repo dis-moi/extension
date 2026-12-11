@@ -221,10 +221,8 @@ depuis ce dépôt. Chaque changement est un fichier numéroté de
 `Migrations.ts`, et le serveur applique au démarrage ceux qui manquent,
 avant de répondre à la première requête.
 
-- Une migration qui échoue arrête le serveur : la version précédente reste
-  donc en service lors d'un déploiement.
-- Une base injoignable n'empêche pas le démarrage : les migrations attendent
-  le démarrage suivant.
+- Le serveur refuse de démarrer tant que le schéma n'est pas à jour : une
+  migration qui échoue l'arrête, une base injoignable aussi.
 - MySQL ne sait pas annuler un `ALTER` ni un `CREATE` : une migration doit
   pouvoir être rejouée sans dommage, comme celle des index qui commence par
   regarder lesquels existent.

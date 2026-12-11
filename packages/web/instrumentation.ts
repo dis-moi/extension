@@ -19,7 +19,7 @@ export async function register(): Promise<void> {
 // every page: the hosting would take that server for a healthy one.
 const refuseToStart = async (failure: unknown): Promise<never> => {
   process.stderr.write(
-    `A schema migration failed, the server stops: ${String(failure)}\n`,
+    `The schema could not be migrated, the server stops: ${String(failure)}\n`,
   );
   await Sentry.flush(2000);
   process.exit(1);

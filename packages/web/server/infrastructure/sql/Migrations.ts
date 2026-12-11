@@ -1,5 +1,5 @@
 import { MysqlMigrator } from '@effect/sql-mysql2';
-import { Cause, Effect, Exit } from 'effect';
+import { Effect } from 'effect';
 import { SqlClient } from 'effect/sql';
 import indexSubscriptionDates from './migrations/1_index_subscription_dates';
 
@@ -43,9 +43,3 @@ export const applyMigrations = (migrations: Record<string, Migration>) =>
 export const migrate = applyMigrations({
   '1_index_subscription_dates': indexSubscriptionDates,
 });
-
-export const aMigrationFailedIn = (
-  exit: Exit.Exit<unknown, unknown>,
-): boolean =>
-  Exit.isFailure(exit) &&
-  Cause.squash(exit.cause) instanceof MysqlMigrator.MigrationError;
