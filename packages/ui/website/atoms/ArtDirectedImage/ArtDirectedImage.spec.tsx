@@ -90,4 +90,15 @@ describe('ui > website > ArtDirectedImage', function () {
       'eager',
     );
   });
+
+  it('asks the browser to fetch before the others a picture declared visible from the start', () => {
+    expect(
+      render(true).querySelector('img')?.getAttribute('fetchpriority'),
+    ).to.equal('high');
+  });
+
+  it('leaves at its ordinary priority a picture that waits to come near the screen', () => {
+    expect(render().querySelector('img')?.hasAttribute('fetchpriority')).to.be
+      .false;
+  });
 });

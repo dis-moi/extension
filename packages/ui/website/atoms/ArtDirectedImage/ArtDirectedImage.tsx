@@ -44,6 +44,7 @@ const ArtDirectedImage = ({
     alt,
     sizes: narrowSizes,
     loading,
+    fetchPriority: eager ? 'high' : undefined,
   });
 
   return (
