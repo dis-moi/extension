@@ -213,6 +213,22 @@ yarn start   # next start dans packages/web — écoute $PORT sur 0.0.0.0
 workers à côté du serveur (environ 450 Mo mesurés), ce qui saturait
 l'instance de production.
 
+### Migrations du schéma
+
+Le schéma hérité des 77 migrations Doctrine du backend PHP évolue désormais
+depuis ce dépôt. Chaque changement est un fichier numéroté de
+`packages/web/server/infrastructure/sql/migrations/`, déclaré dans
+`Migrations.ts`, et le serveur applique au démarrage ceux qui manquent,
+avant de répondre à la première requête.
+
+- Une migration qui échoue arrête le serveur : la version précédente reste
+  donc en service lors d'un déploiement.
+- Une base injoignable n'empêche pas le démarrage : les migrations attendent
+  le démarrage suivant.
+- MySQL ne sait pas annuler un `ALTER` ni un `CREATE` : une migration doit
+  pouvoir être rejouée sans dommage, comme celle des index qui commence par
+  regarder lesquels existent.
+
 ### Clever Cloud
 
 Application de type **Node.js**. Clever installe les dépendances mais ne
